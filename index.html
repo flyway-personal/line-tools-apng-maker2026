@@ -127,25 +127,20 @@
                         <button type="button" data-preview="source" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">原圖取色</button>
                         <button type="button" data-preview="grid" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">單格總覽</button>
                     </div>
-                    <span id="liveDurationPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">🟢 4.00s</span>
-                </div>
                     <div class="flex items-center gap-1.5">
                         <!-- 手機與電腦皆可快速點擊的復原/重做/重設列 -->
-                        <div class="flex items-center gap-1">
+                        <div class="flex items-center gap-1 sm:hidden">
                             <button type="button" id="btnUndoStage" disabled class="undo-btn px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed" title="復原 (Ctrl+Z)">
-                                ↩ <span class="hidden sm:inline">復原</span><span class="undo-count font-mono text-[10px]"></span>
+                                ↩<span class="undo-count font-mono text-[10px]"></span>
                             </button>
                             <button type="button" id="btnRedoStage" disabled class="redo-btn px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed" title="重做 (Ctrl+Y)">
-                                ↪ <span class="hidden sm:inline">重做</span>
+                                ↪
                             </button>
                             <button type="button" id="btnResetAllStage" class="reset-all-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold" title="保留原圖並重設微調">
-                                ↺ <span class="hidden sm:inline">重設微調</span>
+                                ↺
                             </button>
                         </div>
-                        <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg cursor-pointer">
-                            <input type="checkbox" id="chkOnionSkinQuick" class="w-3.5 h-3.5 rounded text-amber-600">
-                            <span>洋蔥皮</span>
-                        </label>
+                        <span id="liveDurationPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">🟢 4.00s</span>
                     </div>
                 </div>
 
@@ -1564,25 +1559,57 @@
             });
 
             // 拖曳上傳區 (Drag & Drop)
-            ['dragenter', 'dragover'].forEach(evtName => {
-                el.dropZone.addEventListener(evtName, e => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    el.dropZone.classList.add('border-line', 'bg-line-light');
-                    el.dropZone.classList.remove('border-slate-300', 'bg-slate-50');
+            if (el.dropZone) {
+                ['dragenter', 'dragover'].forEach(evtName => {
+                    el.dropZone.addEventListener(evtName, e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        el.dropZone.classList.add('border-line', 'bg-line-light');
+                        el.dropZone.classList.remove('border-slate-300', 'bg-slate-50');
+                    });
+                });
+                ['dragleave', 'drop'].forEach(evtName => {
+                    el.dropZone.addEventListener(evtName, e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        el.dropZone.classList.remove('border-line', 'bg-line-light');
+                        el.dropZone.classList.add('border-slate-300', 'bg-slate-50');
+                    });
+                });
+                el.dropZone.addEventListener('drop', e => {
+                    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                    if (file) loadImageFromFile(file, '已透過拖曳匯入圖片！');
+                });
+            }
+
+            // 檔案上傳按鈕 (頂部導覽列 & 圖片分頁)
+            [el.fileInput, el.fileInputTab].forEach(input => {
+                if (!input) return;
+                input.addEventListener('change', e => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) loadImageFromFile(file, '圖片匯入成功！');
+                    input.value = '';
                 });
             });
-            ['dragleave', 'drop'].forEach(evtName => {
-                el.dropZone.addEventListener(evtName, e => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    el.dropZone.classList.remove('border-line', 'bg-line-light');
-                    el.dropZone.classList.add('border-slate-300', 'bg-slate-50');
-                });
-            });
-            el.dropZone.addEventListener('drop', e => {
-                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-                if (file) loadImageFromFile(file, '已透過拖曳匯入圖片！');
+
+            // 貼上圖片按鈕 (頂部導覽列 & 圖片分頁)
+            if (el.btnHeaderPaste) el.btnHeaderPaste.addEventListener('click', readImageFromClipboard);
+            if (el.btnPasteImage) el.btnPasteImage.addEventListener('click', readImageFromClipboard);
+
+            // 全域 Ctrl+V / Cmd+V 直接貼上圖片 (輸入框打字時不干擾)
+            document.addEventListener('paste', e => {
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                if (activeTag === 'input' || activeTag === 'textarea') return;
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type && items[i].type.startsWith('image/')) {
+                        e.preventDefault();
+                        const file = items[i].getAsFile();
+                        if (file) loadImageFromFile(file, '已透過 Ctrl+V 貼上圖片！');
+                        return;
+                    }
+                }
             });
 
             el.btnLoadSample.addEventListener('click', generateSampleImage);
