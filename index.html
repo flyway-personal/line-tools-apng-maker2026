@@ -89,6 +89,18 @@
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+                <!-- 復原 / 重做 / 重設微調 快速按鈕群 -->
+                <div class="hidden sm:flex items-center gap-1 mr-1 pr-2 border-r border-slate-200">
+                    <button id="btnUndoHeader" type="button" disabled class="undo-btn px-2 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition" title="復原 (Ctrl+Z)">
+                        ↩ 復原 <span class="undo-count text-[10px] font-mono opacity-75"></span>
+                    </button>
+                    <button id="btnRedoHeader" type="button" disabled class="redo-btn px-2 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition" title="重做 (Ctrl+Y)">
+                        ↪ 重做
+                    </button>
+                    <button id="btnResetAllHeader" type="button" class="reset-all-btn px-2 py-1.5 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition" title="保留原圖並重設所有微調參數">
+                        ↺ 重設
+                    </button>
+                </div>
                 <button id="btnLoadSample" type="button" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-line-light text-line-dark border border-green-200 hover:bg-green-100 transition">
                     範例
                 </button>
@@ -104,27 +116,36 @@
             </div>
         </header>
 
-        <!-- 主體區：電腦左右並排，手機上下分區 -->
+        <!-- 主內容區：手機上下排列，電腦左右並列 -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-
-            <!-- 即時動畫預覽區 (手機在上方，電腦在右側大區域) -->
-            <section class="lg:order-2 lg:flex-1 flex flex-col bg-slate-100 overflow-hidden shrink-0 lg:shrink border-b lg:border-b-0 lg:border-l border-slate-200">
-                <!-- 預覽視窗頂部工具列：背景切換 + 視圖切換 + LINE 狀態膠囊 -->
-                <div class="px-3 py-1.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 flex-wrap">
-                    <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-bold">
+            <!-- 預覽舞台區 -->
+            <section class="lg:order-2 flex-1 flex flex-col bg-slate-100 border-b lg:border-b-0 lg:border-l border-slate-200 overflow-hidden shrink-0">
+                <!-- 預覽區頂部切換列 + 秒數狀態膠囊 -->
+                <div class="px-3 py-1.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-bold">
                         <button type="button" data-preview="anim" class="preview-tab px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm">動畫預覽</button>
                         <button type="button" data-preview="source" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">原圖取色</button>
                         <button type="button" data-preview="grid" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">單格總覽</button>
                     </div>
+                    <span id="liveDurationPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">🟢 4.00s</span>
+                </div>
                     <div class="flex items-center gap-1.5">
-                        <!-- 透明格紋 / 白色 / 深色背景切換 -->
-                        <div class="flex bg-slate-100 p-0.5 rounded-lg text-[10px] font-bold" title="切換預覽背景">
-                            <button type="button" data-bg="checker" class="bg-btn px-2 py-0.5 rounded bg-white text-slate-800 shadow-sm">格紋</button>
-                            <button type="button" data-bg="white" class="bg-btn px-2 py-0.5 rounded text-slate-500">白</button>
-                            <button type="button" data-bg="dark" class="bg-btn px-2 py-0.5 rounded text-slate-500">深</button>
+                        <!-- 手機與電腦皆可快速點擊的復原/重做/重設列 -->
+                        <div class="flex items-center gap-1">
+                            <button type="button" id="btnUndoStage" disabled class="undo-btn px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed" title="復原 (Ctrl+Z)">
+                                ↩ <span class="hidden sm:inline">復原</span><span class="undo-count font-mono text-[10px]"></span>
+                            </button>
+                            <button type="button" id="btnRedoStage" disabled class="redo-btn px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed" title="重做 (Ctrl+Y)">
+                                ↪ <span class="hidden sm:inline">重做</span>
+                            </button>
+                            <button type="button" id="btnResetAllStage" class="reset-all-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold" title="保留原圖並重設微調">
+                                ↺ <span class="hidden sm:inline">重設微調</span>
+                            </button>
                         </div>
-                        <!-- 即時 LINE 規範狀態膠囊 -->
-                        <span id="liveDurationPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">🟢 4.00s</span>
+                        <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="chkOnionSkinQuick" class="w-3.5 h-3.5 rounded text-amber-600">
+                            <span>洋蔥皮</span>
+                        </label>
                     </div>
                 </div>
 
@@ -296,10 +317,18 @@
                             <input type="checkbox" id="chkUniformScale" checked class="w-5 h-5 rounded text-line">
                         </label>
 
-                        <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 flex items-center justify-between">
+                        <label class="flex items-center justify-between bg-blue-50 p-3 rounded-xl border border-blue-200 cursor-pointer">
+                            <div>
+                                <span class="text-sm font-bold text-blue-900 block">將最後一張圖移至第一張（封面）</span>
+                                <span class="text-[11px] text-blue-700">讓 LINE 預覽封面直接顯示最後一格（完整文字）</span>
+                            </div>
+                            <input type="checkbox" id="chkLastAsFirst" class="w-5 h-5 rounded text-blue-600">
+                        </label>
+
+                        <div class="flex items-center justify-between bg-amber-50 p-3 rounded-xl border border-amber-200">
                             <label class="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer">
                                 <input type="checkbox" id="chkOnionSkin" class="w-4 h-4 rounded text-amber-600">
-                                <span>洋蔥皮參考</span>
+                                <span>顯示洋蔥皮半透明參考</span>
                             </label>
                             <select id="selectOnionRef" class="text-xs border border-amber-300 rounded-lg px-2 py-1 bg-white text-amber-900">
                                 <option value="prev">參考上一格</option>
@@ -309,11 +338,11 @@
 
                         <!-- 橫向影格縮圖選單 + 方向鍵微調 -->
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between flex-wrap gap-1">
                                 <span class="text-xs font-bold text-slate-800">單格相對位置微調（#<span id="selectedFrameNum">1</span>）</span>
                                 <div class="flex gap-1.5 text-[11px]">
-                                    <button type="button" id="btnResetFrameOffset" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600">重置此格</button>
-                                    <button type="button" id="btnResetAllOffsets" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-red-600">重置全部</button>
+                                    <button type="button" id="btnResetFrameOffset" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600 hover:bg-slate-100">重設目前格位置</button>
+                                    <button type="button" id="btnResetAllOffsets" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-red-600 hover:bg-red-50">重設所有格位置</button>
                                 </div>
                             </div>
                             <div id="alignFrameStrip" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
@@ -512,6 +541,13 @@
                                     <option value="4" selected>4 次</option>
                                 </select>
                             </div>
+                            <label class="flex items-center justify-between pt-2 border-t border-slate-200 cursor-pointer">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-800 block">將最後一張圖作為第一張（預覽封面）</span>
+                                    <span class="text-[10px] text-slate-500">播放與匯出 APNG/ZIP 時皆會將末格移至首位</span>
+                                </div>
+                                <input type="checkbox" id="chkLastAsFirstExport" class="w-4 h-4 rounded text-line">
+                            </label>
                         </div>
 
                         <div class="grid grid-cols-1 gap-2">
@@ -562,7 +598,13 @@
             dragStartX: 0,
             dragStartY: 0,
             dragInitOffX: 0,
-            dragInitOffY: 0
+            dragInitOffY: 0,
+            // 復原 / 重做 歷史堆疊
+            history: [],
+            historyIndex: -1,
+            maxHistory: 40,
+            isRestoringHistory: false,
+            textInputDebounce: null
         };
 
         const el = {
@@ -603,6 +645,8 @@
             valInset: document.getElementById('valInset'),
             selectAlignMode: document.getElementById('selectAlignMode'),
             chkUniformScale: document.getElementById('chkUniformScale'),
+            chkLastAsFirst: document.getElementById('chkLastAsFirst'),
+            chkLastAsFirstExport: document.getElementById('chkLastAsFirstExport'),
             chkOnionSkin: document.getElementById('chkOnionSkin'),
             selectOnionRef: document.getElementById('selectOnionRef'),
             alignFrameStrip: document.getElementById('alignFrameStrip'),
@@ -715,13 +759,205 @@
             return { cols: 3, rows: 2 };
         }
 
-        // 內建 6 格可愛角色動作範例圖片（純 Canvas 繪製，不依賴外部圖片）
+        // 建立目前所有可調整參數的快照物件
+        function captureSnapshot() {
+            const overridesCopy = {};
+            Object.keys(state.frameOverrides).forEach(k => {
+                const ov = state.frameOverrides[k];
+                overridesCopy[k] = {
+                    enabled: ov.enabled !== false,
+                    offsetX: Number(ov.offsetX) || 0,
+                    offsetY: Number(ov.offsetY) || 0
+                };
+            });
+            return {
+                removeBg: el.chkRemoveBg.checked,
+                bgColor: el.bgColorPicker.value,
+                tolerance: el.rangeTolerance.value,
+                feather: el.rangeFeather.value,
+                denoise: el.chkDenoise.checked,
+                gridPreset: el.selectGridPreset.value,
+                margin: el.rangeMargin.value,
+                inset: el.rangeInset.value,
+                alignMode: el.selectAlignMode.value,
+                uniformScale: el.chkUniformScale.checked,
+                lastAsFirst: el.chkLastAsFirst.checked,
+                outputSize: el.selectOutputSize.value,
+                frameOverrides: overridesCopy,
+                text: el.inputText.value,
+                textPos: el.selectTextPos.value,
+                textMode: el.selectTextMode.value,
+                textRatio: el.rangeTextRatio.value,
+                fontSize: el.rangeFontSize.value,
+                strokeWidth: el.rangeStrokeWidth.value,
+                fontColor: el.fontColor.value,
+                strokeColor: el.strokeColor.value,
+                textBg: el.chkTextBg.checked,
+                fps: el.rangeFps.value,
+                loops: el.selectLoops.value
+            };
+        }
+
+        // 更新所有 復原/重做 按鈕的啟用狀態與步數提示
+        function updateHistoryButtons() {
+            const canUndo = state.historyIndex > 0;
+            const canRedo = state.historyIndex < state.history.length - 1;
+            const undoSteps = Math.max(0, state.historyIndex);
+            document.querySelectorAll('.undo-btn').forEach(btn => {
+                btn.disabled = !canUndo;
+            });
+            document.querySelectorAll('.undo-count').forEach(span => {
+                span.textContent = undoSteps > 0 ? `(${undoSteps})` : '';
+            });
+            document.querySelectorAll('.redo-btn').forEach(btn => {
+                btn.disabled = !canRedo;
+            });
+        }
+
+        // 將目前狀態寫入歷史堆疊（若與上一筆完全相同則忽略）
+        function pushHistory() {
+            if (state.isRestoringHistory) return;
+            const snap = captureSnapshot();
+            const snapStr = JSON.stringify(snap);
+            if (state.historyIndex >= 0 && JSON.stringify(state.history[state.historyIndex]) === snapStr) {
+                return;
+            }
+            if (state.historyIndex < state.history.length - 1) {
+                state.history = state.history.slice(0, state.historyIndex + 1);
+            }
+            state.history.push(snap);
+            if (state.history.length > state.maxHistory) {
+                state.history.shift();
+            } else {
+                state.historyIndex++;
+            }
+            updateHistoryButtons();
+        }
+
+        // 將快照套用回畫面與 state
+        function applySnapshot(snap) {
+            if (!snap) return;
+            state.isRestoringHistory = true;
+            try {
+                el.chkRemoveBg.checked = snap.removeBg;
+                el.bgColorPicker.value = snap.bgColor;
+                el.rangeTolerance.value = snap.tolerance;
+                el.valTolerance.textContent = snap.tolerance;
+                el.rangeFeather.value = snap.feather;
+                el.valFeather.textContent = snap.feather;
+                el.chkDenoise.checked = snap.denoise;
+                el.selectGridPreset.value = snap.gridPreset;
+                el.rangeMargin.value = snap.margin;
+                el.valMargin.textContent = `${snap.margin}%`;
+                el.rangeInset.value = snap.inset;
+                el.valInset.textContent = `${snap.inset}%`;
+                el.selectAlignMode.value = snap.alignMode;
+                el.chkUniformScale.checked = snap.uniformScale;
+                const laf = !!snap.lastAsFirst;
+                if (el.chkLastAsFirst) el.chkLastAsFirst.checked = laf;
+                if (el.chkLastAsFirstExport) el.chkLastAsFirstExport.checked = laf;
+                el.selectOutputSize.value = snap.outputSize;
+
+                state.frameOverrides = {};
+                Object.keys(snap.frameOverrides || {}).forEach(k => {
+                    const ov = snap.frameOverrides[k];
+                    state.frameOverrides[k] = {
+                        enabled: ov.enabled !== false,
+                        offsetX: Number(ov.offsetX) || 0,
+                        offsetY: Number(ov.offsetY) || 0
+                    };
+                });
+
+                el.inputText.value = snap.text;
+                el.selectTextPos.value = snap.textPos;
+                el.selectTextMode.value = snap.textMode;
+                el.rangeTextRatio.value = snap.textRatio;
+                el.valTextRatio.textContent = `${snap.textRatio}%`;
+                el.rangeFontSize.value = snap.fontSize;
+                el.valFontSize.textContent = `${snap.fontSize}px`;
+                el.rangeStrokeWidth.value = snap.strokeWidth;
+                el.valStrokeWidth.textContent = `${snap.strokeWidth}px`;
+                el.fontColor.value = snap.fontColor;
+                el.strokeColor.value = snap.strokeColor;
+                el.chkTextBg.checked = snap.textBg;
+                el.rangeFps.value = snap.fps;
+                el.selectLoops.value = snap.loops;
+
+                processAll();
+                updateHistoryButtons();
+            } finally {
+                state.isRestoringHistory = false;
+            }
+        }
+
+        function undo() {
+            if (state.historyIndex <= 0) return;
+            state.historyIndex--;
+            applySnapshot(state.history[state.historyIndex]);
+            showToast('已復原上一步', '↩');
+        }
+
+        function redo() {
+            if (state.historyIndex >= state.history.length - 1) return;
+            state.historyIndex++;
+            applySnapshot(state.history[state.historyIndex]);
+            showToast('已重做', '↪');
+        }
+
+        // 保留原圖，一鍵重設所有微調參數並寫入歷史（可按復原救回）
+        function resetAllSettings() {
+            if (!state.sourceImage) return;
+            el.chkRemoveBg.checked = true;
+            autoDetectBgColor();
+            el.rangeTolerance.value = 45;
+            el.valTolerance.textContent = '45';
+            el.rangeFeather.value = 10;
+            el.valFeather.textContent = '10';
+            el.chkDenoise.checked = true;
+            el.rangeMargin.value = 0;
+            el.valMargin.textContent = '0%';
+            el.rangeInset.value = 2;
+            el.valInset.textContent = '2%';
+            el.selectAlignMode.value = 'bottom-center';
+            el.chkUniformScale.checked = true;
+            if (el.chkLastAsFirst) el.chkLastAsFirst.checked = false;
+            if (el.chkLastAsFirstExport) el.chkLastAsFirstExport.checked = false;
+            el.selectOutputSize.value = '320x270';
+
+            Object.keys(state.frameOverrides).forEach(k => {
+                state.frameOverrides[k] = { enabled: true, offsetX: 0, offsetY: 0 };
+            });
+
+            el.inputText.value = '今天也辛苦囉！';
+            el.selectTextPos.value = 'bottom';
+            el.selectTextMode.value = 'auto';
+            el.rangeTextRatio.value = 24;
+            el.valTextRatio.textContent = '24%';
+            el.rangeFontSize.value = 30;
+            el.valFontSize.textContent = '30px';
+            el.rangeStrokeWidth.value = 6;
+            el.valStrokeWidth.textContent = '6px';
+            el.fontColor.value = '#1e293b';
+            el.strokeColor.value = '#ffffff';
+            el.chkTextBg.checked = false;
+            el.rangeFps.value = 6;
+            el.selectLoops.value = '4';
+
+            processAll();
+            pushHistory();
+            showToast('已重設微調（可按復原取消）', '↺');
+        }
+
+        // 產生內建 6 格可愛角色連續動作範例圖
         function generateSampleImage() {
+            const cols = 3, rows = 2;
+            const cellW = 240, cellH = 220;
             const c = document.createElement('canvas');
-            const cols = 3, rows = 2, cellW = 240, cellH = 240;
             c.width = cols * cellW;
             c.height = rows * cellH;
             const ctx = c.getContext('2d');
+
+            // 純色背景方便自動去背示範
             ctx.fillStyle = '#00e676';
             ctx.fillRect(0, 0, c.width, c.height);
 
@@ -729,33 +965,44 @@
                 for (let col = 0; col < cols; col++) {
                     const idx = r * cols + col;
                     const cx = col * cellW + cellW / 2;
-                    const cy = r * cellH + cellH / 2 + (idx % 2 === 0 ? -10 : 12);
-                    ctx.save();
-                    ctx.translate(cx, cy);
+                    const cy = r * cellH + cellH / 2 + 12;
+                    const bounce = Math.abs(Math.sin(idx * 1.1)) * 18;
 
-                    // 耳朵
+                    ctx.save();
+                    ctx.translate(cx, cy - bounce);
+
+                    // 身體
                     ctx.fillStyle = '#fff8e7';
                     ctx.strokeStyle = '#334155';
                     ctx.lineWidth = 6;
-                    ctx.beginPath(); ctx.ellipse(-34, -46, 16, 22, -0.3 + idx * 0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                    ctx.beginPath(); ctx.ellipse(34, -46, 16, 22, 0.3 - idx * 0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 52, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
 
-                    // 頭部/身體
-                    ctx.fillStyle = '#fff8e7';
-                    ctx.beginPath(); ctx.arc(0, 8, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-                    // 腮紅
-                    ctx.fillStyle = '#fca5a5';
-                    ctx.beginPath(); ctx.ellipse(-28, 16, 10, 6, 0, 0, Math.PI * 2); ctx.ellipse(28, 16, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
+                    // 耳朵
+                    [-30, 30].forEach(ex => {
+                        ctx.beginPath();
+                        ctx.ellipse(ex, -46, 14, 24, ex < 0 ? -0.25 : 0.25, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    });
 
                     // 眼睛
                     ctx.fillStyle = '#1e293b';
-                    if (idx === 2 || idx === 5) {
-                        ctx.beginPath(); ctx.arc(-18, 2, 8, Math.PI, 0); ctx.stroke();
-                        ctx.beginPath(); ctx.arc(18, 2, 8, Math.PI, 0); ctx.stroke();
-                    } else {
-                        ctx.beginPath(); ctx.arc(-18, 0, 6, 0, Math.PI * 2); ctx.arc(18, 0, 6, 0, Math.PI * 2); ctx.fill();
-                    }
+                    [-18, 18].forEach(ex => {
+                        ctx.beginPath();
+                        ctx.arc(ex, -6, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    // 腮紅
+                    ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+                    [-30, 30].forEach(ex => {
+                        ctx.beginPath();
+                        ctx.ellipse(ex, 6, 9, 5, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
 
                     // 嘴巴
                     ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4;
@@ -780,6 +1027,9 @@
                 el.selectGridPreset.value = '3x2';
                 autoDetectBgColor();
                 processAll();
+                state.history = [];
+                state.historyIndex = -1;
+                pushHistory();
                 setPlaying(true);
                 showToast('已載入 6 格範例並自動播放', '🎉');
             };
@@ -975,6 +1225,12 @@
                 return { idx: cell.idx, canvas: finalCanvas, enabled: ov.enabled !== false };
             });
 
+            // 若啟用「將最後一張圖作為第一張」，將陣列最後一格移至最前面（包含預覽與匯出 APNG/ZIP）
+            if (el.chkLastAsFirst && el.chkLastAsFirst.checked && state.frames.length > 1) {
+                const lastFrame = state.frames.pop();
+                state.frames.unshift(lastFrame);
+            }
+
             renderFramesGrid();
             renderAlignFrameStrip();
             syncSelectedFrameOffsetUI();
@@ -1010,51 +1266,44 @@
             if (durOk) {
                 el.specDurationBadge.textContent = `🟢 符合 (${rSec}秒)`;
                 el.specDurationBadge.className = 'inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-700';
-                el.liveDurationPill.textContent = `🟢 ${rSec}.00s`;
-                el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap';
+                if (el.liveDurationPill) {
+                    el.liveDurationPill.textContent = `🟢 ${rSec}.00s`;
+                    el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap';
+                }
             } else if (totalSec > 4.02) {
                 el.specDurationBadge.textContent = '🔴 超過 4 秒';
                 el.specDurationBadge.className = 'inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700';
-                el.liveDurationPill.textContent = `🔴 ${totalSec.toFixed(2)}s`;
-                el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 whitespace-nowrap';
+                if (el.liveDurationPill) {
+                    el.liveDurationPill.textContent = `🔴 ${totalSec.toFixed(2)}s`;
+                    el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 whitespace-nowrap';
+                }
             } else {
                 el.specDurationBadge.textContent = '🟡 非整數秒';
                 el.specDurationBadge.className = 'inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800';
-                el.liveDurationPill.textContent = `🟡 ${totalSec.toFixed(2)}s`;
-                el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap';
+                if (el.liveDurationPill) {
+                    el.liveDurationPill.textContent = `🟡 ${totalSec.toFixed(2)}s`;
+                    el.liveDurationPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap';
+                }
             }
-
-            const fOk = activeCount >= 5 && activeCount <= 20;
-            el.specFrameCount.textContent = `${activeCount} 張`;
-            el.specFrameBadge.textContent = fOk ? '🟢 通過' : '🔴 不符';
-            el.specFrameBadge.className = `text-[10px] font-bold ${fOk ? 'text-green-700' : 'text-red-600'}`;
-
-            el.specLoopCount.textContent = `${loops} 次`;
-            el.specLoopBadge.textContent = '🟢 通過';
-
-            const [w, h] = el.selectOutputSize.value.split('x').map(Number);
-            const sOk = w <= 320 && h <= 270 && w % 2 === 0 && h % 2 === 0 && (w >= 270 || h >= 270);
-            el.specSizeText.textContent = `${w}×${h}`;
-            el.specSizeBadge.textContent = sOk ? '🟢 通過' : '⚠️ 檢查';
-
-            el.specOverallBadge.textContent = (durOk && fOk && sOk) ? '符合規範' : '需調整參數';
-            el.specOverallBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full text-white ${(durOk && fOk && sOk) ? 'bg-green-500' : 'bg-amber-500'}`;
         }
 
         function quickFitDuration(targetSec) {
             const activeCount = state.frames.filter(f => f.enabled).length || 1;
             let best = null;
             for (let loops = 1; loops <= 4; loops++) {
-                const fps = Math.round((activeCount * loops) / targetSec);
-                if (fps >= 1 && fps <= 24 && Math.abs((activeCount / fps) * loops - targetSec) < 0.01) {
-                    const score = Math.abs(fps - 8);
-                    if (!best || score < best.score) best = { fps, loops, score };
+                const fpsFloat = (activeCount * loops) / targetSec;
+                const fps = Math.round(fpsFloat);
+                if (fps >= 1 && fps <= 24 && Math.abs(fpsFloat - fps) < 0.05) {
+                    if (!best || loops > best.loops) {
+                        best = { fps, loops };
+                    }
                 }
             }
             if (best) {
                 el.rangeFps.value = best.fps;
                 el.selectLoops.value = String(best.loops);
                 updateSpeedInfo();
+                pushHistory();
                 showToast(`已配成 ${targetSec} 秒：${best.fps} FPS × ${best.loops} 次`, '✅');
             } else {
                 showToast(`${activeCount} 格無法整除配成 ${targetSec} 秒`, '⚠️');
@@ -1135,7 +1384,7 @@
             el.frameBadge.textContent = `${idx + 1} / ${activeFrames.length}`;
 
             // 洋蔥皮半透明參考層
-            if (el.chkOnionSkin.checked && activeFrames.length > 1) {
+            if (el.chkOnionSkin && el.chkOnionSkin.checked && activeFrames.length > 1) {
                 const refMode = el.selectOnionRef.value;
                 const refIdx = refMode === 'first' ? 0 : ((idx - 1 + activeFrames.length) % activeFrames.length);
                 if (refIdx !== idx) {
@@ -1254,6 +1503,9 @@
                     state.frameOverrides = {};
                     autoDetectBgColor();
                     processAll();
+                    state.history = [];
+                    state.historyIndex = -1;
+                    pushHistory();
                     setPlaying(true);
                     switchPreviewTab('anim');
                     showToast(successMsg, '✅');
@@ -1290,42 +1542,24 @@
             document.querySelectorAll('.preview-tab').forEach(b => b.addEventListener('click', () => switchPreviewTab(b.dataset.preview)));
             document.querySelectorAll('.ctrl-tab').forEach(b => b.addEventListener('click', () => switchControlTab(b.dataset.tab)));
 
-            document.querySelectorAll('.bg-btn').forEach(b => b.addEventListener('click', () => {
-                document.querySelectorAll('.bg-btn').forEach(x => x.classList.remove('bg-white', 'text-slate-800', 'shadow-sm'));
-                b.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
-                el.previewStage.classList.remove('bg-mode-checker', 'bg-mode-white', 'bg-mode-dark');
-                el.previewStage.classList.add(`bg-mode-${b.dataset.bg}`);
-            }));
+            // 綁定所有 復原 / 重做 / 重設微調 按鈕
+            document.querySelectorAll('.undo-btn').forEach(b => b.addEventListener('click', undo));
+            document.querySelectorAll('.redo-btn').forEach(b => b.addEventListener('click', redo));
+            document.querySelectorAll('.reset-all-btn').forEach(b => b.addEventListener('click', resetAllSettings));
 
-            el.fileInput.addEventListener('change', e => {
-                const file = e.target.files[0];
-                if (file) loadImageFromFile(file, '圖片上傳成功！');
-                e.target.value = '';
-            });
-            el.fileInputTab.addEventListener('change', e => {
-                const file = e.target.files[0];
-                if (file) loadImageFromFile(file, '圖片上傳成功！');
-                e.target.value = '';
-            });
-
-            el.btnHeaderPaste.addEventListener('click', readImageFromClipboard);
-            el.btnPasteImage.addEventListener('click', readImageFromClipboard);
-
-            // 全域 Ctrl+V / Cmd+V 貼上圖片（當焦點在輸入框時不干擾文字貼上）
-            document.addEventListener('paste', e => {
+            // 鍵盤快捷鍵：Ctrl+Z / Cmd+Z (復原)、Ctrl+Y / Cmd+Shift+Z (重做)
+            document.addEventListener('keydown', e => {
                 const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-                if (activeTag === 'input' || activeTag === 'textarea') return;
-                const items = e.clipboardData && e.clipboardData.items;
-                if (!items) return;
-                for (let i = 0; i < items.length; i++) {
-                    if (items[i].type && items[i].type.startsWith('image/')) {
-                        const file = items[i].getAsFile();
-                        if (file) {
-                            e.preventDefault();
-                            loadImageFromFile(file, '已從剪貼簿貼上圖片！');
-                            return;
-                        }
-                    }
+                if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+                const key = (e.key || '').toLowerCase();
+                const mod = e.ctrlKey || e.metaKey;
+                if (mod && key === 'z') {
+                    e.preventDefault();
+                    if (e.shiftKey) redo();
+                    else undo();
+                } else if (mod && key === 'y') {
+                    e.preventDefault();
+                    redo();
                 }
             });
 
@@ -1352,7 +1586,7 @@
             });
 
             el.btnLoadSample.addEventListener('click', generateSampleImage);
-            el.btnAutoBg.addEventListener('click', () => { autoDetectBgColor(); processAll(); showToast('已自動抓背景色', '✨'); });
+            el.btnAutoBg.addEventListener('click', () => { autoDetectBgColor(); processAll(); pushHistory(); showToast('已自動抓背景色', '✨'); });
 
             el.btnEyedropper.addEventListener('click', () => {
                 state.eyedropperActive = true; switchPreviewTab('source');
@@ -1362,49 +1596,87 @@
             el.sourceCanvas.addEventListener('click', e => {
                 if (!state.eyedropperActive || !state.sourceImage) return;
                 const rect = el.sourceCanvas.getBoundingClientRect();
-                const x = Math.floor((e.clientX - rect.left) * (el.sourceCanvas.width / rect.width));
-                const y = Math.floor((e.clientY - rect.top) * (el.sourceCanvas.height / rect.height));
-                const c = document.createElement('canvas'); c.width = state.sourceImage.width; c.height = state.sourceImage.height;
-                const ctx = c.getContext('2d'); ctx.drawImage(state.sourceImage, 0, 0);
-                const d = ctx.getImageData(x, y, 1, 1).data;
+                const sx = Math.floor((e.clientX - rect.left) * (el.sourceCanvas.width / Math.max(1, rect.width)));
+                const sy = Math.floor((e.clientY - rect.top) * (el.sourceCanvas.height / Math.max(1, rect.height)));
+                const d = el.sourceCanvas.getContext('2d').getImageData(
+                    Math.max(0, Math.min(el.sourceCanvas.width - 1, sx)),
+                    Math.max(0, Math.min(el.sourceCanvas.height - 1, sy)),
+                    1, 1
+                ).data;
                 el.bgColorPicker.value = rgbToHex(d[0], d[1], d[2]);
-                state.eyedropperActive = false; el.sourceCanvas.classList.remove('cursor-eyedropper'); el.eyedropperHint.classList.add('hidden');
-                switchPreviewTab('anim'); processAll(); showToast(`已取色 ${el.bgColorPicker.value}`, '🎨');
+                state.eyedropperActive = false;
+                el.sourceCanvas.classList.remove('cursor-eyedropper');
+                el.eyedropperHint.classList.add('hidden');
+                switchPreviewTab('anim');
+                processAll();
+                pushHistory();
+                showToast('已吸取背景色並重新去背', '🎨');
             });
 
-            el.chkOnionSkinQuick.addEventListener('change', () => { el.chkOnionSkin.checked = el.chkOnionSkinQuick.checked; drawCurrentAnimFrame(); });
-            el.chkOnionSkin.addEventListener('change', () => { el.chkOnionSkinQuick.checked = el.chkOnionSkin.checked; drawCurrentAnimFrame(); });
-            el.selectOnionRef.addEventListener('change', drawCurrentAnimFrame);
+            if (el.chkOnionSkinQuick) {
+                el.chkOnionSkinQuick.addEventListener('change', () => {
+                    if (el.chkOnionSkin) el.chkOnionSkin.checked = el.chkOnionSkinQuick.checked;
+                    drawCurrentAnimFrame();
+                });
+            }
+            if (el.chkOnionSkin) {
+                el.chkOnionSkin.addEventListener('change', () => {
+                    if (el.chkOnionSkinQuick) el.chkOnionSkinQuick.checked = el.chkOnionSkin.checked;
+                    drawCurrentAnimFrame();
+                });
+            }
+            if (el.selectOnionRef) el.selectOnionRef.addEventListener('change', drawCurrentAnimFrame);
+
+            // 同步「將最後一張圖作為第一張」的兩個核取方塊
+            const syncLastAsFirst = (checked) => {
+                if (el.chkLastAsFirst) el.chkLastAsFirst.checked = checked;
+                if (el.chkLastAsFirstExport) el.chkLastAsFirstExport.checked = checked;
+                processAll();
+                pushHistory();
+                showToast(checked ? '已將最後一張圖移至第 1 張作為封面' : '已恢復原始影格順序', '🖼️');
+            };
+            if (el.chkLastAsFirst) el.chkLastAsFirst.addEventListener('change', e => syncLastAsFirst(e.target.checked));
+            if (el.chkLastAsFirstExport) el.chkLastAsFirstExport.addEventListener('change', e => syncLastAsFirst(e.target.checked));
 
             [
                 el.chkRemoveBg, el.bgColorPicker, el.rangeTolerance, el.rangeFeather, el.chkDenoise,
                 el.selectGridPreset, el.rangeMargin, el.rangeInset, el.selectAlignMode, el.chkUniformScale,
                 el.selectOutputSize, el.inputText, el.selectTextPos, el.selectTextMode, el.rangeTextRatio,
                 el.rangeFontSize, el.rangeStrokeWidth, el.fontColor, el.strokeColor, el.chkTextBg
-            ].forEach(inp => inp.addEventListener('input', () => {
-                el.valTolerance.textContent = el.rangeTolerance.value;
-                el.valFeather.textContent = el.rangeFeather.value;
-                el.valMargin.textContent = `${el.rangeMargin.value}%`;
-                el.valInset.textContent = `${el.rangeInset.value}%`;
-                el.valTextRatio.textContent = `${el.rangeTextRatio.value}%`;
-                el.valFontSize.textContent = `${el.rangeFontSize.value}px`;
-                el.valStrokeWidth.textContent = `${el.rangeStrokeWidth.value}px`;
-                processAll();
-            }));
+            ].forEach(inp => {
+                inp.addEventListener('input', () => {
+                    el.valTolerance.textContent = el.rangeTolerance.value;
+                    el.valFeather.textContent = el.rangeFeather.value;
+                    el.valMargin.textContent = `${el.rangeMargin.value}%`;
+                    el.valInset.textContent = `${el.rangeInset.value}%`;
+                    el.valTextRatio.textContent = `${el.rangeTextRatio.value}%`;
+                    el.valFontSize.textContent = `${el.rangeFontSize.value}px`;
+                    el.valStrokeWidth.textContent = `${el.rangeStrokeWidth.value}px`;
+                    processAll();
+                    if (inp === el.inputText) {
+                        clearTimeout(state.textInputDebounce);
+                        state.textInputDebounce = setTimeout(pushHistory, 400);
+                    }
+                });
+                inp.addEventListener('change', pushHistory);
+            });
 
             el.rangeFps.addEventListener('input', updateSpeedInfo);
-            el.selectLoops.addEventListener('change', updateSpeedInfo);
-            document.querySelectorAll('.fps-preset').forEach(b => b.addEventListener('click', () => { el.rangeFps.value = b.dataset.fps; updateSpeedInfo(); }));
+            el.rangeFps.addEventListener('change', pushHistory);
+            el.selectLoops.addEventListener('change', () => { updateSpeedInfo(); pushHistory(); });
+            document.querySelectorAll('.fps-preset').forEach(b => b.addEventListener('click', () => { el.rangeFps.value = b.dataset.fps; updateSpeedInfo(); pushHistory(); }));
             document.querySelectorAll('.quick-fit-btn').forEach(b => b.addEventListener('click', () => quickFitDuration(parseInt(b.dataset.fit))));
 
             el.rangeFrameX.addEventListener('input', () => {
                 const ov = state.frameOverrides[state.selectedFrameIdx];
                 if (ov) { ov.offsetX = parseInt(el.rangeFrameX.value) || 0; processAll(); }
             });
+            el.rangeFrameX.addEventListener('change', pushHistory);
             el.rangeFrameY.addEventListener('input', () => {
                 const ov = state.frameOverrides[state.selectedFrameIdx];
                 if (ov) { ov.offsetY = parseInt(el.rangeFrameY.value) || 0; processAll(); }
             });
+            el.rangeFrameY.addEventListener('change', pushHistory);
             el.btnStepToggle.addEventListener('click', () => {
                 state.nudgeStep = state.nudgeStep === 1 ? 5 : 1;
                 el.btnStepToggle.textContent = `${state.nudgeStep}px`;
@@ -1416,15 +1688,16 @@
                     ov.offsetX = (ov.offsetX || 0) + parseInt(b.dataset.dx) * state.nudgeStep;
                     ov.offsetY = (ov.offsetY || 0) + parseInt(b.dataset.dy) * state.nudgeStep;
                     processAll();
+                    pushHistory();
                 }
             }));
             el.btnResetFrameOffset.addEventListener('click', () => {
                 const ov = state.frameOverrides[state.selectedFrameIdx];
-                if (ov) { ov.offsetX = 0; ov.offsetY = 0; processAll(); showToast('已重置此格偏移', '🔄'); }
+                if (ov) { ov.offsetX = 0; ov.offsetY = 0; processAll(); pushHistory(); showToast('已重設目前格位置', '🔄'); }
             });
             el.btnResetAllOffsets.addEventListener('click', () => {
                 Object.values(state.frameOverrides).forEach(ov => { ov.offsetX = 0; ov.offsetY = 0; });
-                processAll(); showToast('已重置全部偏移', '🔄');
+                processAll(); pushHistory(); showToast('已重設所有格位置', '🔄');
             });
 
             el.btnPrevFrame.addEventListener('click', () => {
@@ -1468,13 +1741,18 @@
                     processAll();
                 }
             };
+            const endDrag = () => {
+                if (!state.isDraggingCanvas) return;
+                state.isDraggingCanvas = false;
+                pushHistory();
+            };
             el.animCanvas.style.touchAction = 'none';
             el.animCanvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
             window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
-            window.addEventListener('mouseup', () => state.isDraggingCanvas = false);
+            window.addEventListener('mouseup', endDrag);
             el.animCanvas.addEventListener('touchstart', e => { if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
             el.animCanvas.addEventListener('touchmove', e => { if (state.isDraggingCanvas && e.touches.length === 1) { e.preventDefault(); moveDrag(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
-            window.addEventListener('touchend', () => state.isDraggingCanvas = false);
+            window.addEventListener('touchend', endDrag);
         }
 
         // 使用 DOMContentLoaded 確保立即初始化並自動播放範例動畫
