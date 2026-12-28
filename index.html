@@ -76,7 +76,7 @@
 
     <div class="app-shell">
         <!-- 頂部精簡導覽列 -->
-        <header class="bg-white border-b border-slate-200 px-3 sm:px-5 h-13 py-2 flex items-center justify-between shrink-0 z-20 shadow-sm">
+        <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2 flex items-center justify-between shrink-0 z-20 shadow-sm">
             <div class="flex items-center gap-2 min-w-0">
                 <div class="w-8 h-8 rounded-xl bg-line flex items-center justify-center text-white shrink-0 shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,10 +89,10 @@
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btnLoadSample" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-line-light text-line-dark border border-green-200 hover:bg-green-100 transition">
-                    載入範例
+                <button id="btnLoadSample" type="button" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-line-light text-line-dark border border-green-200 hover:bg-green-100 transition">
+                    範例
                 </button>
-                <button id="btnHeaderPaste" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-1" title="從剪貼簿貼上圖片">
+                <button id="btnHeaderPaste" type="button" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-1" title="從剪貼簿貼上圖片">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     <span>貼上</span>
                 </button>
@@ -107,21 +107,21 @@
         <!-- 主體區：電腦左右並排，手機上下分區 -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-            <!-- 明顯的即時動畫預覽區 (手機在上方，電腦在右側大區域) -->
+            <!-- 即時動畫預覽區 (手機在上方，電腦在右側大區域) -->
             <section class="lg:order-2 lg:flex-1 flex flex-col bg-slate-100 overflow-hidden shrink-0 lg:shrink border-b lg:border-b-0 lg:border-l border-slate-200">
                 <!-- 預覽視窗頂部工具列：背景切換 + 視圖切換 + LINE 狀態膠囊 -->
                 <div class="px-3 py-1.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 flex-wrap">
                     <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-bold">
-                        <button data-preview="anim" class="preview-tab px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm">動畫預覽</button>
-                        <button data-preview="source" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">原圖取色</button>
-                        <button data-preview="grid" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">單格總覽</button>
+                        <button type="button" data-preview="anim" class="preview-tab px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm">動畫預覽</button>
+                        <button type="button" data-preview="source" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">原圖取色</button>
+                        <button type="button" data-preview="grid" class="preview-tab px-2.5 py-1 rounded-md text-slate-500">單格總覽</button>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <!-- 透明格紋 / 白色 / 深色背景切換 -->
                         <div class="flex bg-slate-100 p-0.5 rounded-lg text-[10px] font-bold" title="切換預覽背景">
-                            <button data-bg="checker" class="bg-btn px-2 py-0.5 rounded bg-white text-slate-800 shadow-sm">格紋</button>
-                            <button data-bg="white" class="bg-btn px-2 py-0.5 rounded text-slate-500">白</button>
-                            <button data-bg="dark" class="bg-btn px-2 py-0.5 rounded text-slate-500">深</button>
+                            <button type="button" data-bg="checker" class="bg-btn px-2 py-0.5 rounded bg-white text-slate-800 shadow-sm">格紋</button>
+                            <button type="button" data-bg="white" class="bg-btn px-2 py-0.5 rounded text-slate-500">白</button>
+                            <button type="button" data-bg="dark" class="bg-btn px-2 py-0.5 rounded text-slate-500">深</button>
                         </div>
                         <!-- 即時 LINE 規範狀態膠囊 -->
                         <span id="liveDurationPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-800 border border-green-200 whitespace-nowrap">🟢 4.00s</span>
@@ -155,12 +155,12 @@
                 <!-- 預覽區下方精簡控制列：播放/暫停、上下格、影格編號、洋蔥皮開關 -->
                 <div class="px-3 py-1.5 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0 text-xs">
                     <div class="flex items-center gap-1">
-                        <button id="btnPrevFrame" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="上一格">◀</button>
-                        <button id="btnStagePlayPause" class="px-3 py-1 rounded-lg bg-line-light text-line-dark border border-green-200 font-bold flex items-center gap-1">
+                        <button type="button" id="btnPrevFrame" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="上一格">◀</button>
+                        <button type="button" id="btnStagePlayPause" class="px-3 py-1 rounded-lg bg-line-light text-line-dark border border-green-200 font-bold flex items-center gap-1">
                             <span id="stagePlayIcon">⏸</span>
                             <span id="stagePlayText">暫停</span>
                         </button>
-                        <button id="btnNextFrame" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="下一格">▶</button>
+                        <button type="button" id="btnNextFrame" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="下一格">▶</button>
                         <span id="frameBadge" class="ml-1 font-mono font-bold text-[11px] bg-slate-800 text-white px-2 py-0.5 rounded-full">1 / 6</span>
                     </div>
                     <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg cursor-pointer">
@@ -174,10 +174,10 @@
             <section class="lg:order-1 lg:w-[400px] xl:w-[430px] flex-1 lg:flex-none flex flex-col bg-white overflow-hidden">
                 <!-- 四個分頁標籤 -->
                 <nav class="grid grid-cols-4 border-b border-slate-200 bg-slate-50 shrink-0 text-[11px] sm:text-xs font-bold">
-                    <button data-tab="image" class="ctrl-tab py-2.5 text-line border-b-2 border-line bg-white">圖片去背</button>
-                    <button data-tab="align" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">對齊位置</button>
-                    <button data-tab="text" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">文字動畫</button>
-                    <button data-tab="export" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">速度匯出</button>
+                    <button type="button" data-tab="image" class="ctrl-tab py-2.5 text-line border-b-2 border-line bg-white">圖片去背</button>
+                    <button type="button" data-tab="align" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">對齊尺寸</button>
+                    <button type="button" data-tab="text" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">文字動畫</button>
+                    <button type="button" data-tab="export" class="ctrl-tab py-2.5 text-slate-500 border-b-2 border-transparent">匯出規範</button>
                 </nav>
 
                 <!-- 可滾動的設定內容 -->
@@ -185,7 +185,7 @@
 
                     <!-- 分頁一：圖片與去背 -->
                     <div id="tab-image" class="tab-panel space-y-3.5">
-                        <!-- 新增：上傳 / 貼上 / 拖曳匯入區塊 -->
+                        <!-- 上傳 / 貼上 / 拖曳匯入區塊 -->
                         <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-xl p-3 bg-slate-50 transition-colors flex flex-col gap-2">
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="py-2 px-3 text-xs font-bold rounded-xl bg-line text-white hover:bg-line-dark cursor-pointer shadow-sm transition flex items-center justify-center gap-1.5">
@@ -208,7 +208,7 @@
                                 <input type="checkbox" id="chkRemoveBg" checked class="w-5 h-5 rounded text-line">
                                 <span>啟用自動去背</span>
                             </label>
-                            <button id="btnAutoBg" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">
+                            <button type="button" id="btnAutoBg" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">
                                 自動抓四角背景
                             </button>
                         </div>
@@ -218,7 +218,7 @@
                                 <span>背景色</span>
                                 <input type="color" id="bgColorPicker" value="#00e676" class="w-6 h-6 rounded border-0 p-0 bg-transparent cursor-pointer">
                             </div>
-                            <button id="btnEyedropper" class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700">
+                            <button type="button" id="btnEyedropper" class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700">
                                 吸管取色
                             </button>
                         </div>
@@ -276,14 +276,14 @@
                         </div>
                     </div>
 
-                    <!-- 分頁二：對齊與位置 -->
+                    <!-- 分頁二：對齊尺寸 -->
                     <div id="tab-align" class="tab-panel hidden space-y-3.5">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">對齊基準點（減少晃動核心）</label>
                             <select id="selectAlignMode" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
                                 <option value="bottom-center">腳底對齊（底部置中・最推薦）</option>
                                 <option value="centroid">質心 / 重心對齊（不透明像素加權）</option>
-                                <option value="center">框中心對齊（幾何中心）</option>
+                                <option value="center">幾何置中對齊（邊界框中心）</option>
                                 <option value="none">原始網格不對齊</option>
                             </select>
                         </div>
@@ -312,8 +312,8 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-800">單格相對位置微調（#<span id="selectedFrameNum">1</span>）</span>
                                 <div class="flex gap-1.5 text-[11px]">
-                                    <button id="btnResetFrameOffset" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600">重置此格</button>
-                                    <button id="btnResetAllOffsets" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-red-600">重置全部</button>
+                                    <button type="button" id="btnResetFrameOffset" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600">重置此格</button>
+                                    <button type="button" id="btnResetAllOffsets" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-red-600">重置全部</button>
                                 </div>
                             </div>
                             <div id="alignFrameStrip" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
@@ -321,13 +321,13 @@
                             <div class="flex items-center gap-3 pt-1">
                                 <div class="grid grid-cols-3 gap-1">
                                     <div></div>
-                                    <button data-dx="0" data-dy="-1" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">↑</button>
+                                    <button type="button" data-dx="0" data-dy="-1" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">↑</button>
                                     <div></div>
-                                    <button data-dx="-1" data-dy="0" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">←</button>
-                                    <button id="btnStepToggle" class="w-9 h-9 rounded-lg bg-slate-800 text-white text-[10px] font-bold">1px</button>
-                                    <button data-dx="1" data-dy="0" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">→</button>
+                                    <button type="button" data-dx="-1" data-dy="0" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">←</button>
+                                    <button type="button" id="btnStepToggle" class="w-9 h-9 rounded-lg bg-slate-800 text-white text-[10px] font-bold">1px</button>
+                                    <button type="button" data-dx="1" data-dy="0" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">→</button>
                                     <div></div>
-                                    <button data-dx="0" data-dy="1" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">↓</button>
+                                    <button type="button" data-dx="0" data-dy="1" class="nudge-btn w-9 h-9 rounded-lg bg-white border border-slate-300 shadow-sm font-bold text-slate-700 active:bg-line-light">↓</button>
                                     <div></div>
                                 </div>
                                 <div class="flex-1 space-y-2 text-xs">
@@ -422,7 +422,7 @@
                         </div>
                     </div>
 
-                    <!-- 分頁四：速度與匯出 -->
+                    <!-- 分頁四：匯出規範 -->
                     <div id="tab-export" class="tab-panel hidden space-y-3.5">
                         <!-- LINE 規範即時檢核面板 -->
                         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -445,10 +445,10 @@
                                 <div class="space-y-1.5 pb-2 border-b border-slate-100">
                                     <span class="text-[11px] font-bold text-slate-600 block">一鍵自動配成符合規範秒數：</span>
                                     <div class="grid grid-cols-4 gap-1.5">
-                                        <button data-fit="1" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 1 秒</button>
-                                        <button data-fit="2" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 2 秒</button>
-                                        <button data-fit="3" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 3 秒</button>
-                                        <button data-fit="4" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 4 秒</button>
+                                        <button type="button" data-fit="1" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 1 秒</button>
+                                        <button type="button" data-fit="2" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 2 秒</button>
+                                        <button type="button" data-fit="3" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 3 秒</button>
+                                        <button type="button" data-fit="4" class="quick-fit-btn py-1.5 rounded-lg text-[11px] font-bold border border-line text-line-dark bg-line-light hover:bg-green-100">配 4 秒</button>
                                     </div>
                                 </div>
 
@@ -494,10 +494,10 @@
                                 <input type="range" id="rangeFps" min="1" max="24" value="6" class="w-full">
                             </div>
                             <div class="grid grid-cols-4 gap-1.5">
-                                <button data-fps="4" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">慢速 4</button>
-                                <button data-fps="8" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">標準 8</button>
-                                <button data-fps="12" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">流暢 12</button>
-                                <button data-fps="16" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">快速 16</button>
+                                <button type="button" data-fps="4" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">慢速 4</button>
+                                <button type="button" data-fps="8" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">標準 8</button>
+                                <button type="button" data-fps="12" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">流暢 12</button>
+                                <button type="button" data-fps="16" class="fps-preset py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-600">快速 16</button>
                             </div>
                             <div class="flex justify-between text-[11px] text-slate-600">
                                 <span>單次播放秒數：</span>
@@ -515,10 +515,10 @@
                         </div>
 
                         <div class="grid grid-cols-1 gap-2">
-                            <button id="btnExportApng" class="w-full py-3 rounded-xl bg-line text-white font-bold text-sm hover:bg-line-dark shadow-sm transition">
+                            <button type="button" id="btnExportApng" class="w-full py-3 rounded-xl bg-line text-white font-bold text-sm hover:bg-line-dark shadow-sm transition">
                                 匯出 APNG 動態貼圖 (.png)
                             </button>
-                            <button id="btnExportZip" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 shadow-sm transition">
+                            <button type="button" id="btnExportZip" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 shadow-sm transition">
                                 下載單格去背 PNG 序列 (.zip)
                             </button>
                         </div>
@@ -529,11 +529,11 @@
 
         <!-- 底部固定工具列 -->
         <footer class="bg-white border-t border-slate-200 px-4 py-2 flex items-center justify-between gap-3 shrink-0 z-30 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
-            <button id="btnPlayPause" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-2 transition">
+            <button type="button" id="btnPlayPause" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-2 transition">
                 <span id="playIcon">⏸</span>
                 <span id="playText">暫停預覽</span>
             </button>
-            <button id="btnQuickApng" class="flex-1 max-w-[240px] py-2.5 px-4 rounded-xl bg-line text-white hover:bg-line-dark font-bold text-xs shadow-sm transition text-center">
+            <button type="button" id="btnQuickApng" class="flex-1 max-w-[240px] py-2.5 px-4 rounded-xl bg-line text-white hover:bg-line-dark font-bold text-xs shadow-sm transition text-center">
                 匯出 APNG (.png)
             </button>
         </footer>
@@ -660,7 +660,7 @@
             el.toastIcon.textContent = icon;
             el.toast.classList.remove('opacity-0');
             if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.toast.classList.add('opacity-0'), 2400);
+            toastTimer = setTimeout(() => el.toast.classList.add('opacity-0'), 2800);
         }
 
         function setPlaying(playing) {
@@ -715,7 +715,7 @@
             return { cols: 3, rows: 2 };
         }
 
-        // 內建 6 格可愛角色動作範例圖片（自動去背並開始播放）
+        // 內建 6 格可愛角色動作範例圖片（純 Canvas 繪製，不依賴外部圖片）
         function generateSampleImage() {
             const c = document.createElement('canvas');
             const cols = 3, rows = 2, cellW = 240, cellH = 240;
@@ -796,7 +796,7 @@
             const pts = [[2,2], [c.width-3,2], [2,c.height-3], [c.width-3,c.height-3]];
             let r=0, g=0, b=0;
             pts.forEach(([x,y]) => {
-                const d = ctx.getImageData(x, y, 1, 1).data;
+                const d = ctx.getImageData(Math.max(0, x), Math.max(0, y), 1, 1).data;
                 r += d[0]; g += d[1]; b += d[2];
             });
             el.bgColorPicker.value = rgbToHex(Math.round(r/4), Math.round(g/4), Math.round(b/4));
@@ -1065,13 +1065,13 @@
             el.alignFrameStrip.innerHTML = '';
             state.frames.forEach((f, i) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 const sel = i === state.selectedFrameIdx;
-                btn.className = `shrink-0 w-13 rounded-lg border-2 p-1 flex flex-col items-center gap-0.5 ${sel ? 'border-line bg-line-light' : 'border-slate-200 bg-white'}`;
+                btn.className = `shrink-0 w-14 rounded-lg border-2 p-1 flex flex-col items-center gap-0.5 ${sel ? 'border-line bg-line-light' : 'border-slate-200 bg-white'}`;
                 const cv = document.createElement('canvas');
                 cv.width = f.canvas.width; cv.height = f.canvas.height;
                 cv.className = 'w-10 h-9 object-contain bg-mode-checker rounded-sm';
                 cv.getContext('2d').drawImage(f.canvas, 0, 0);
-                btn.innerHTML = '';
                 btn.appendChild(cv);
                 const s = document.createElement('span');
                 s.className = 'text-[10px] font-bold ' + (sel ? 'text-line-dark' : 'text-slate-500');
@@ -1094,8 +1094,155 @@
 
         function renderFramesGrid() {
             el.framesGrid.innerHTML = '';
+            state.frames.forEach((f, i) => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl border p-1.5 flex flex-col items-center gap-1 shadow-sm cursor-pointer transition ${f.enabled ? 'border-slate-200' : 'border-slate-200 opacity-50'}`;
+                const cv = document.createElement('canvas');
+                cv.width = f.canvas.width;
+                cv.height = f.canvas.height;
+                cv.className = 'w-full h-auto aspect-[320/270] object-contain rounded-lg bg-mode-checker border border-slate-100';
+                cv.getContext('2d').drawImage(f.canvas, 0, 0);
+                const label = document.createElement('span');
+                label.className = 'text-[10px] font-bold text-slate-600';
+                label.textContent = `#${i + 1}`;
+                card.appendChild(cv);
+                card.appendChild(label);
+                card.addEventListener('click', () => {
+                    state.selectedFrameIdx = i;
+                    state.currentFrameIdx = i;
+                    setPlaying(false);
+                    switchPreviewTab('anim');
+                    syncSelectedFrameOffsetUI();
+                    renderAlignFrameStrip();
+                    drawCurrentAnimFrame();
+                });
+                el.framesGrid.appendChild(card);
+            });
+        }
+
+        function drawCurrentAnimFrame() {
+            const activeFrames = state.frames.filter(f => f.enabled);
+            if (!activeFrames.length) return;
+            const [outW, outH] = el.selectOutputSize.value.split('x').map(Number);
+            if (el.animCanvas.width !== outW || el.animCanvas.height !== outH) {
+                el.animCanvas.width = outW;
+                el.animCanvas.height = outH;
+            }
+            const ctx = el.animCanvas.getContext('2d');
+            ctx.clearRect(0, 0, outW, outH);
+
+            const idx = ((state.currentFrameIdx % activeFrames.length) + activeFrames.length) % activeFrames.length;
+            el.frameBadge.textContent = `${idx + 1} / ${activeFrames.length}`;
+
+            // 洋蔥皮半透明參考層
+            if (el.chkOnionSkin.checked && activeFrames.length > 1) {
+                const refMode = el.selectOnionRef.value;
+                const refIdx = refMode === 'first' ? 0 : ((idx - 1 + activeFrames.length) % activeFrames.length);
+                if (refIdx !== idx) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.28;
+                    ctx.drawImage(activeFrames[refIdx].canvas, 0, 0);
+                    ctx.restore();
+                }
+            }
+
+            ctx.drawImage(activeFrames[idx].canvas, 0, 0);
+        }
+
+        function animateLoop(timestamp) {
+            if (state.isPlaying && state.frames.length > 0) {
+                const fps = parseInt(el.rangeFps.value) || 6;
+                const interval = 1000 / fps;
+                if (timestamp - state.lastFrameTime >= interval) {
+                    state.currentFrameIdx = (state.currentFrameIdx + 1) % state.frames.length;
+                    drawCurrentAnimFrame();
+                    state.lastFrameTime = timestamp;
+                }
+            }
+            requestAnimationFrame(animateLoop);
+        }
+
+        function exportApng() {
+            const activeFrames = state.frames.filter(f => f.enabled);
+            if (!activeFrames.length) {
+                showToast('沒有可匯出的影格', '⚠️');
+                return;
+            }
+            if (typeof UPNG === 'undefined' || typeof pako === 'undefined') {
+                showToast('APNG 壓縮套件尚未載入，請檢查網路或改用 ZIP 匯出', '⚠️');
+                return;
+            }
+            try {
+                const [w, h] = el.selectOutputSize.value.split('x').map(Number);
+                const fps = parseInt(el.rangeFps.value) || 6;
+                const delayMs = Math.max(10, Math.round(1000 / fps));
+                const loops = parseInt(el.selectLoops.value) || 4;
+
+                const bufs = activeFrames.map(f => {
+                    const ctx = f.canvas.getContext('2d');
+                    return ctx.getImageData(0, 0, w, h).data.buffer;
+                });
+                const delays = activeFrames.map(() => delayMs);
+                // UPNG.encode(imgs, w, h, cnum, dels, tabs)
+                const apngData = UPNG.encode(bufs, w, h, 256, delays);
+                const blob = new Blob([apngData], { type: 'image/png' });
+                const kb = blob.size / 1024;
+                el.specFileSizeText.textContent = `${kb.toFixed(1)} KB`;
+                const ok = kb <= 300;
+                el.specFileSizeBadge.textContent = ok ? '🟢 通過' : '🔴 超過300KB';
+                el.specFileSizeBadge.className = `text-[10px] font-bold ${ok ? 'text-green-700' : 'text-red-600'}`;
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `line_sticker_${w}x${h}_${loops}loops.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`已匯出 APNG (${kb.toFixed(1)} KB)`, '🎉');
+            } catch (err) {
+                console.error(err);
+                showToast('APNG 匯出失敗，請重試', '❌');
+            }
+        }
+
+        async function exportZip() {
+            const activeFrames = state.frames.filter(f => f.enabled);
+            if (!activeFrames.length) {
+                showToast('沒有可匯出的影格', '⚠️');
+                return;
+            }
+            if (typeof JSZip === 'undefined') {
+                showToast('ZIP 壓縮套件尚未載入，請檢查網路', '⚠️');
+                return;
+            }
+            try {
+                const zip = new JSZip();
+                for (let i = 0; i < activeFrames.length; i++) {
+                    const dataUrl = activeFrames[i].canvas.toDataURL('image/png');
+                    const base64 = dataUrl.split(',')[1];
+                    const name = String(i + 1).padStart(2, '0') + '.png';
+                    zip.file(name, base64, { base64: true });
+                }
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'line_sticker_frames.zip';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`已打包 ${activeFrames.length} 張 PNG 下載！`, '📦');
+            } catch (err) {
+                console.error(err);
+                showToast('ZIP 匯出失敗，請重試', '❌');
+            }
+        }
+
         function loadImageFromFile(file, successMsg = '圖片匯入成功') {
-            if (!file || !file.type.startsWith('image/')) {
+            if (!file || !file.type || !file.type.startsWith('image/')) {
                 showToast('請提供有效的圖片檔案 (PNG / JPG / WebP)', '⚠️');
                 return;
             }
@@ -1117,12 +1264,13 @@
             r.readAsDataURL(file);
         }
 
+        // 安全讀取剪貼簿圖片：所有權限錯誤皆攔截，絕不中斷初始化
         async function readImageFromClipboard() {
-            if (!navigator.clipboard || !navigator.clipboard.read) {
-                showToast('請直接按 Ctrl+V 貼上，或使用上傳圖片按鈕', 'ℹ️');
-                return;
-            }
             try {
+                if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+                    showToast('此環境不支援按鈕貼上，請直接按 Ctrl+V / Cmd+V 貼上', 'ℹ️');
+                    return;
+                }
                 const items = await navigator.clipboard.read();
                 for (const item of items) {
                     const imgType = item.types.find(t => t.startsWith('image/'));
@@ -1134,7 +1282,7 @@
                 }
                 showToast('剪貼簿中沒有偵測到圖片', '⚠️');
             } catch (err) {
-                showToast('請直接按 Ctrl+V 貼上，或使用上傳圖片按鈕', 'ℹ️');
+                showToast('剪貼簿權限受限，請直接按 Ctrl+V / Cmd+V 貼上圖片', 'ℹ️');
             }
         }
 
@@ -1163,8 +1311,10 @@
             el.btnHeaderPaste.addEventListener('click', readImageFromClipboard);
             el.btnPasteImage.addEventListener('click', readImageFromClipboard);
 
-            // 全域 Ctrl+V / Cmd+V 貼上圖片
-            window.addEventListener('paste', e => {
+            // 全域 Ctrl+V / Cmd+V 貼上圖片（當焦點在輸入框時不干擾文字貼上）
+            document.addEventListener('paste', e => {
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                if (activeTag === 'input' || activeTag === 'textarea') return;
                 const items = e.clipboardData && e.clipboardData.items;
                 if (!items) return;
                 for (let i = 0; i < items.length; i++) {
@@ -1224,6 +1374,7 @@
 
             el.chkOnionSkinQuick.addEventListener('change', () => { el.chkOnionSkin.checked = el.chkOnionSkinQuick.checked; drawCurrentAnimFrame(); });
             el.chkOnionSkin.addEventListener('change', () => { el.chkOnionSkinQuick.checked = el.chkOnionSkin.checked; drawCurrentAnimFrame(); });
+            el.selectOnionRef.addEventListener('change', drawCurrentAnimFrame);
 
             [
                 el.chkRemoveBg, el.bgColorPicker, el.rangeTolerance, el.rangeFeather, el.chkDenoise,
@@ -1276,8 +1427,20 @@
                 processAll(); showToast('已重置全部偏移', '🔄');
             });
 
-            el.btnPrevFrame.addEventListener('click', () => { setPlaying(false); state.currentFrameIdx--; state.selectedFrameIdx = ((state.currentFrameIdx % state.frames.length) + state.frames.length) % state.frames.length; syncSelectedFrameOffsetUI(); renderAlignFrameStrip(); drawCurrentAnimFrame(); });
-            el.btnNextFrame.addEventListener('click', () => { setPlaying(false); state.currentFrameIdx++; state.selectedFrameIdx = ((state.currentFrameIdx % state.frames.length) + state.frames.length) % state.frames.length; syncSelectedFrameOffsetUI(); renderAlignFrameStrip(); drawCurrentAnimFrame(); });
+            el.btnPrevFrame.addEventListener('click', () => {
+                if (!state.frames.length) return;
+                setPlaying(false);
+                state.currentFrameIdx--;
+                state.selectedFrameIdx = ((state.currentFrameIdx % state.frames.length) + state.frames.length) % state.frames.length;
+                syncSelectedFrameOffsetUI(); renderAlignFrameStrip(); drawCurrentAnimFrame();
+            });
+            el.btnNextFrame.addEventListener('click', () => {
+                if (!state.frames.length) return;
+                setPlaying(false);
+                state.currentFrameIdx++;
+                state.selectedFrameIdx = ((state.currentFrameIdx % state.frames.length) + state.frames.length) % state.frames.length;
+                syncSelectedFrameOffsetUI(); renderAlignFrameStrip(); drawCurrentAnimFrame();
+            });
             el.btnPlayPause.addEventListener('click', () => setPlaying(!state.isPlaying));
             el.btnStagePlayPause.addEventListener('click', () => setPlaying(!state.isPlaying));
             el.btnExportApng.addEventListener('click', exportApng);
@@ -1314,11 +1477,16 @@
             window.addEventListener('touchend', () => state.isDraggingCanvas = false);
         }
 
-        window.onload = () => {
-            bindEvents();
-            generateSampleImage();
-            requestAnimationFrame(animateLoop);
-        };
+        // 使用 DOMContentLoaded 確保立即初始化並自動播放範例動畫
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                bindEvents();
+                generateSampleImage();
+                requestAnimationFrame(animateLoop);
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        });
     </script>
 </body>
 </html>
