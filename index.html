@@ -92,6 +92,10 @@
                 <button id="btnLoadSample" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-line-light text-line-dark border border-green-200 hover:bg-green-100 transition">
                     載入範例
                 </button>
+                <button id="btnHeaderPaste" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-1" title="從剪貼簿貼上圖片">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <span>貼上</span>
+                </button>
                 <label class="px-3 py-1.5 text-xs font-bold rounded-lg bg-line text-white hover:bg-line-dark cursor-pointer shadow-sm transition flex items-center gap-1">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                     <span>上傳</span>
@@ -181,6 +185,24 @@
 
                     <!-- 分頁一：圖片與去背 -->
                     <div id="tab-image" class="tab-panel space-y-3.5">
+                        <!-- 新增：上傳 / 貼上 / 拖曳匯入區塊 -->
+                        <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-xl p-3 bg-slate-50 transition-colors flex flex-col gap-2">
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="py-2 px-3 text-xs font-bold rounded-xl bg-line text-white hover:bg-line-dark cursor-pointer shadow-sm transition flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                    <span>上傳圖片</span>
+                                    <input type="file" id="fileInputTab" accept="image/*" class="hidden">
+                                </label>
+                                <button id="btnPasteImage" type="button" class="py-2 px-3 text-xs font-bold rounded-xl bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                    <span>貼上圖片</span>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-center text-slate-500">
+                                支援拖曳圖片至此處，或直接按 <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-mono text-slate-700">Ctrl+V</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-mono text-slate-700">Cmd+V</kbd> 貼上截圖
+                            </p>
+                        </div>
+
                         <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
                             <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
                                 <input type="checkbox" id="chkRemoveBg" checked class="w-5 h-5 rounded text-line">
@@ -545,6 +567,10 @@
 
         const el = {
             fileInput: document.getElementById('fileInput'),
+            fileInputTab: document.getElementById('fileInputTab'),
+            btnHeaderPaste: document.getElementById('btnHeaderPaste'),
+            btnPasteImage: document.getElementById('btnPasteImage'),
+            dropZone: document.getElementById('dropZone'),
             btnLoadSample: document.getElementById('btnLoadSample'),
             previewStage: document.getElementById('previewStage'),
             animCanvas: document.getElementById('animCanvas'),
@@ -1068,89 +1094,48 @@
 
         function renderFramesGrid() {
             el.framesGrid.innerHTML = '';
-            state.frames.forEach((f, i) => {
-                const ov = state.frameOverrides[f.idx];
-                const card = document.createElement('div');
-                card.className = `rounded-xl border p-1.5 bg-white flex flex-col gap-1 ${f.enabled ? 'border-slate-200' : 'opacity-40'}`;
-                card.innerHTML = `<div class="flex justify-between text-[10px] font-bold"><label class="flex items-center gap-1"><input type="checkbox" ${f.enabled ? 'checked' : ''} class="rounded text-line">#${i + 1}</label></div>`;
-                card.querySelector('input').addEventListener('change', e => { ov.enabled = e.target.checked; processAll(); });
-                const cv = document.createElement('canvas');
-                cv.width = f.canvas.width; cv.height = f.canvas.height;
-                cv.className = 'w-full h-16 object-contain rounded bg-mode-checker border border-slate-100';
-                cv.getContext('2d').drawImage(f.canvas, 0, 0);
-                card.appendChild(cv);
-                el.framesGrid.appendChild(card);
-            });
+        function loadImageFromFile(file, successMsg = '圖片匯入成功') {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('請提供有效的圖片檔案 (PNG / JPG / WebP)', '⚠️');
+                return;
+            }
+            const r = new FileReader();
+            r.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    state.sourceImage = img;
+                    state.frameOverrides = {};
+                    autoDetectBgColor();
+                    processAll();
+                    setPlaying(true);
+                    switchPreviewTab('anim');
+                    showToast(successMsg, '✅');
+                };
+                img.onerror = () => showToast('圖片讀取失敗，請重試', '❌');
+                img.src = ev.target.result;
+            };
+            r.readAsDataURL(file);
         }
 
-        function drawCurrentAnimFrame() {
-            const active = state.frames.filter(f => f.enabled);
-            if (!active.length) return;
-            const idx = ((state.currentFrameIdx % active.length) + active.length) % active.length;
-            const f = active[idx];
-            if (el.animCanvas.width !== f.canvas.width || el.animCanvas.height !== f.canvas.height) {
-                el.animCanvas.width = f.canvas.width; el.animCanvas.height = f.canvas.height;
+        async function readImageFromClipboard() {
+            if (!navigator.clipboard || !navigator.clipboard.read) {
+                showToast('請直接按 Ctrl+V 貼上，或使用上傳圖片按鈕', 'ℹ️');
+                return;
             }
-            const ctx = el.animCanvas.getContext('2d');
-            ctx.clearRect(0, 0, el.animCanvas.width, el.animCanvas.height);
-
-            if ((el.chkOnionSkin.checked || el.chkOnionSkinQuick.checked) && active.length > 1) {
-                const refIdx = el.selectOnionRef.value === 'first' ? 0 : (idx - 1 + active.length) % active.length;
-                if (refIdx !== idx) {
-                    ctx.save(); ctx.globalAlpha = 0.3; ctx.drawImage(active[refIdx].canvas, 0, 0); ctx.restore();
-                }
-            }
-            ctx.drawImage(f.canvas, 0, 0);
-            el.frameBadge.textContent = `${idx + 1} / ${active.length}`;
-        }
-
-        function animateLoop(ts) {
-            if (state.isPlaying) {
-                const fps = parseInt(el.rangeFps.value) || 6;
-                if (ts - state.lastFrameTime >= 1000 / fps) {
-                    const active = state.frames.filter(f => f.enabled);
-                    if (active.length) {
-                        state.currentFrameIdx = (state.currentFrameIdx + 1) % active.length;
-                        drawCurrentAnimFrame();
+            try {
+                const items = await navigator.clipboard.read();
+                for (const item of items) {
+                    const imgType = item.types.find(t => t.startsWith('image/'));
+                    if (imgType) {
+                        const blob = await item.getType(imgType);
+                        loadImageFromFile(blob, '已從剪貼簿貼上圖片！');
+                        return;
                     }
-                    state.lastFrameTime = ts;
                 }
+                showToast('剪貼簿中沒有偵測到圖片', '⚠️');
+            } catch (err) {
+                showToast('請直接按 Ctrl+V 貼上，或使用上傳圖片按鈕', 'ℹ️');
             }
-            requestAnimationFrame(animateLoop);
-        }
-
-        function exportApng() {
-            const active = state.frames.filter(f => f.enabled);
-            if (!active.length) return showToast('沒有可匯出的圖幀', '⚠️');
-            if (typeof UPNG === 'undefined') return showToast('APNG 套件載入中，請稍候', '⏳');
-            showToast('正在合成 APNG...', '⏳');
-            setTimeout(() => {
-                const w = active[0].canvas.width, h = active[0].canvas.height;
-                const delay = Math.round(1000 / (parseInt(el.rangeFps.value) || 6));
-                const buffers = active.map(f => f.canvas.getContext('2d').getImageData(0, 0, w, h).data.buffer);
-                const apngData = UPNG.encode(buffers, w, h, 0, active.map(() => delay));
-                const blob = new Blob([apngData], { type: 'image/png' });
-                const kb = (blob.size / 1024).toFixed(1);
-                el.specFileSizeText.textContent = `${kb} KB`;
-                const ok = blob.size / 1024 <= 300;
-                el.specFileSizeText.className = `font-mono font-bold ${ok ? 'text-green-700' : 'text-red-600'}`;
-                el.specFileSizeBadge.textContent = ok ? '🟢 通過' : '🔴 超過300K';
-                el.specFileSizeBadge.className = `text-[10px] font-bold ${ok ? 'text-green-700' : 'text-red-600'}`;
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob); a.download = 'line_sticker_apng.png'; a.click();
-                showToast(`已匯出 APNG (${kb} KB)`, '🎉');
-            }, 50);
-        }
-
-        async function exportZip() {
-            const active = state.frames.filter(f => f.enabled);
-            if (!active.length) return showToast('沒有可匯出的圖幀', '⚠️');
-            const zip = new JSZip();
-            active.forEach((f, i) => zip.file(`${String(i + 1).padStart(2, '0')}.png`, f.canvas.toDataURL('image/png').split(',')[1], { base64: true }));
-            const blob = await zip.generateAsync({ type: 'blob' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob); a.download = 'line_sticker_frames.zip'; a.click();
-            showToast(`已下載 ${active.length} 張 PNG`, '🎉');
         }
 
         function bindEvents() {
@@ -1165,14 +1150,55 @@
             }));
 
             el.fileInput.addEventListener('change', e => {
-                const file = e.target.files[0]; if (!file) return;
-                const r = new FileReader();
-                r.onload = ev => {
-                    const img = new Image();
-                    img.onload = () => { state.sourceImage = img; state.frameOverrides = {}; autoDetectBgColor(); processAll(); setPlaying(true); showToast('圖片上傳成功', '✅'); };
-                    img.src = ev.target.result;
-                };
-                r.readAsDataURL(file);
+                const file = e.target.files[0];
+                if (file) loadImageFromFile(file, '圖片上傳成功！');
+                e.target.value = '';
+            });
+            el.fileInputTab.addEventListener('change', e => {
+                const file = e.target.files[0];
+                if (file) loadImageFromFile(file, '圖片上傳成功！');
+                e.target.value = '';
+            });
+
+            el.btnHeaderPaste.addEventListener('click', readImageFromClipboard);
+            el.btnPasteImage.addEventListener('click', readImageFromClipboard);
+
+            // 全域 Ctrl+V / Cmd+V 貼上圖片
+            window.addEventListener('paste', e => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type && items[i].type.startsWith('image/')) {
+                        const file = items[i].getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            loadImageFromFile(file, '已從剪貼簿貼上圖片！');
+                            return;
+                        }
+                    }
+                }
+            });
+
+            // 拖曳上傳區 (Drag & Drop)
+            ['dragenter', 'dragover'].forEach(evtName => {
+                el.dropZone.addEventListener(evtName, e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    el.dropZone.classList.add('border-line', 'bg-line-light');
+                    el.dropZone.classList.remove('border-slate-300', 'bg-slate-50');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evtName => {
+                el.dropZone.addEventListener(evtName, e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    el.dropZone.classList.remove('border-line', 'bg-line-light');
+                    el.dropZone.classList.add('border-slate-300', 'bg-slate-50');
+                });
+            });
+            el.dropZone.addEventListener('drop', e => {
+                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (file) loadImageFromFile(file, '已透過拖曳匯入圖片！');
             });
 
             el.btnLoadSample.addEventListener('click', generateSampleImage);
