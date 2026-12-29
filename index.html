@@ -139,28 +139,28 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <div class="flex-1 flex items-center justify-between px-3 py-2 bg-white border border-slate-200 rounded-xl">
-                            <span class="text-xs text-slate-600">背景色</span>
-                            <input type="color" id="bgColorPicker" value="#00ff66" class="w-7 h-6 rounded border-0 cursor-pointer bg-transparent">
+                        <div class="flex-1 flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-xl">
+                            <span class="text-xs text-slate-500">背景色</span>
+                            <input type="color" id="bgColorPicker" value="#00ff66" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent">
                         </div>
-                        <button id="btnEyedropper" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition">吸管取色</button>
+                        <button id="btnEyedropper" type="button" class="px-3 py-2.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">吸管取色</button>
                     </div>
 
-                    <!-- 去背參數滑桿 -->
-                    <div class="space-y-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <!-- 去背容錯與柔化 -->
+                    <div class="space-y-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
                         <div>
                             <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-600">去背容錯率 (Threshold)</span>
+                                <span class="font-medium text-slate-600">去背容錯率 (Threshold)</span>
                                 <span id="valThreshold" class="font-bold text-[#06c755]">45</span>
                             </div>
-                            <input type="range" id="rangeThreshold" min="0" max="150" value="45" class="w-full">
+                            <input type="range" id="rangeThreshold" min="5" max="150" value="45" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-600">邊緣柔化 (Feather)</span>
+                                <span class="font-medium text-slate-600">邊緣柔化 (Feather)</span>
                                 <span id="valFeather" class="font-bold text-[#06c755]">10</span>
                             </div>
-                            <input type="range" id="rangeFeather" min="0" max="60" value="10" class="w-full">
+                            <input type="range" id="rangeFeather" min="0" max="50" value="10" class="w-full">
                         </div>
                         <label class="flex items-center justify-between pt-1 cursor-pointer">
                             <div>
@@ -171,7 +171,7 @@
                         </label>
                     </div>
 
-                    <!-- 網格排列與邊距裁切 -->
+                    <!-- 網格排列與裁切 -->
                     <div class="space-y-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1.5">網格排列</label>
@@ -188,12 +188,12 @@
                                     <span class="text-slate-600">外邊距</span>
                                     <span id="valOuterMargin" class="font-bold">0%</span>
                                 </div>
-                                <input type="range" id="rangeOuterMargin" min="0" max="20" value="0" class="w-full">
+                                <input type="range" id="rangeOuterMargin" min="0" max="15" value="0" class="w-full">
                             </div>
                             <div>
                                 <div class="flex justify-between text-[11px] mb-1">
                                     <span class="text-slate-600">格間裁切</span>
-                                    <span id="valInnerCrop" class="font-bold text-[#06c755]">2%</span>
+                                    <span id="valInnerCrop" class="font-bold">2%</span>
                                 </div>
                                 <input type="range" id="rangeInnerCrop" min="0" max="15" value="2" class="w-full">
                             </div>
@@ -519,61 +519,65 @@
                     拖曳角色可微調位置
                 </span>
 
-                <!-- 1. 動畫預覽 -->
-                <div id="panelAnim" class="flex flex-col items-center gap-3 w-full">
-                    <div id="animCanvasWrapper" class="w-full max-w-[260px] sm:max-w-[280px] rounded-xl overflow-hidden shadow-md border border-slate-200 bg-transparent cursor-move select-none">
+                <!-- 1. 動畫預覽（寬度足夠時，預覽圖與特效控制並排） -->
+                <div id="panelAnim" class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full max-w-2xl">
+                    <!-- 左側：預覽畫布 -->
+                    <div id="animCanvasWrapper" class="w-full max-w-[240px] sm:max-w-[250px] shrink-0 rounded-xl overflow-hidden shadow-md border border-slate-200 bg-transparent cursor-move select-none">
                         <canvas id="animCanvas" width="320" height="270" class="w-full h-auto block"></canvas>
                     </div>
 
-                    <!-- 播放控制列 -->
-                    <div class="flex items-center gap-2 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
-                        <button id="btnPrevFrame" type="button" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition" title="上一格">◀</button>
-                        <button id="btnPlayPause" type="button" class="px-3 py-1 rounded-full bg-[#06c755] text-white text-xs font-bold hover:bg-[#05b04a] transition min-w-[52px]">暫停</button>
-                        <button id="btnNextFrame" type="button" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition" title="下一格">▶</button>
-                        <span id="frameIndicator" class="text-xs font-bold text-slate-600 pl-1 border-l border-slate-200 min-w-[42px] text-center">1 / 6</span>
-                    </div>
+                    <!-- 右側：播放控制列 + 特效快速切換列 -->
+                    <div class="flex flex-col items-center sm:items-stretch gap-3 w-full max-w-[280px] sm:w-[250px] shrink-0">
+                        <!-- 播放控制列 -->
+                        <div class="flex items-center justify-center gap-2 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
+                            <button id="btnPrevFrame" type="button" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition" title="上一格">◀</button>
+                            <button id="btnPlayPause" type="button" class="px-3 py-1 rounded-full bg-[#06c755] text-white text-xs font-bold hover:bg-[#05b04a] transition min-w-[52px]">暫停</button>
+                            <button id="btnNextFrame" type="button" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition" title="下一格">▶</button>
+                            <span id="frameIndicator" class="text-xs font-bold text-slate-600 pl-1 border-l border-slate-200 min-w-[42px] text-center">1 / 6</span>
+                        </div>
 
-                    <!-- 特效快速切換列（上方類別按鈕 + 下拉式選單） -->
-                    <div class="w-full max-w-[280px] sm:max-w-xs bg-white/95 backdrop-blur rounded-xl border border-slate-200 p-2.5 shadow-sm space-y-2">
-                        <div class="text-[11px] font-bold text-slate-600 flex items-center justify-between">
-                            <span>特效快速預覽</span>
-                            <span id="quickEffectLabel" class="text-indigo-600 font-semibold truncate max-w-[140px]">無特效</span>
+                        <!-- 特效快速切換列（上方類別按鈕 + 下拉式選單） -->
+                        <div class="w-full bg-white/95 backdrop-blur rounded-xl border border-slate-200 p-2.5 shadow-sm space-y-2">
+                            <div class="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+                                <span>特效快速預覽</span>
+                                <span id="quickEffectLabel" class="text-indigo-600 font-semibold truncate max-w-[140px]">無特效</span>
+                            </div>
+                            <!-- 類別切換按鈕：選擇固定或變化類別 -->
+                            <div class="grid grid-cols-3 gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-semibold">
+                                <button type="button" class="effect-cat-btn py-1 rounded-md transition bg-white text-indigo-600 shadow-sm" data-cat="all">全部特效</button>
+                                <button type="button" class="effect-cat-btn py-1 rounded-md transition text-slate-600 hover:text-slate-900" data-cat="moving">位置會變化</button>
+                                <button type="button" class="effect-cat-btn py-1 rounded-md transition text-slate-600 hover:text-slate-900" data-cat="fixed">固定位置</button>
+                            </div>
+                            <select id="quickEffectSelect" class="w-full text-xs font-semibold text-slate-700 border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
+                                <option value="none">無特效</option>
+                                <optgroup label="動畫位置會變化（飄浮 / 移動 / 圍繞）">
+                                    <option value="gold-stars">🌟 黃色閃耀星光（十字星芒）</option>
+                                    <option value="glow-stars">⭐ 發光小星星（黃橘暈光）</option>
+                                    <option value="glow-hearts">💗 粉紅柔光愛心</option>
+                                    <option value="jelly-hearts">💖 3D 果凍雙愛心</option>
+                                    <option value="blue-pink-butterflies">🦋 藍粉色蝴蝶飛舞</option>
+                                    <option value="snow-breeze">❄️ 雪片吹雪光影</option>
+                                    <option value="crow-pass">🐦‍⬛ 烏鴉飛過（……）</option>
+                                    <option value="fire">🔥 火星上升</option>
+                                    <option value="snow">❄️ 冰雪飄落</option>
+                                    <option value="rain">🌧️ 下雨效果</option>
+                                    <option value="wind">🍃 冷風吹（風線/落葉）</option>
+                                    <option value="question">❓ 問號漂浮</option>
+                                    <option value="birds">🕊️ 小鳥飛過</option>
+                                </optgroup>
+                                <optgroup label="動畫在固定位置（原地閃爍 / 光束 / 邊框）">
+                                    <option value="spotlight">💡 舞台聚光燈光束</option>
+                                    <option value="gold-burst">✨ 金黃色散射光影</option>
+                                    <option value="blue-burst">💠 藍色光電爆炸散射</option>
+                                    <option value="lens-flare">💫 光暈光圈高光</option>
+                                    <option value="purple-dream">🔮 紫色夢幻光絲</option>
+                                    <option value="flame-wall">🔥 熊熊火焰（底部烈焰）</option>
+                                    <option value="inferno">🌋 大火燃燒（紅橘邊框）</option>
+                                    <option value="glass-crack">🕸️ 碎裂紋路（角落裂痕）</option>
+                                    <option value="golden-fireworks">🌟 香檳金滿天煙花（周圍綻放）</option>
+                                </optgroup>
+                            </select>
                         </div>
-                        <!-- 類別切換按鈕：選擇固定或變化類別 -->
-                        <div class="grid grid-cols-3 gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-semibold">
-                            <button type="button" class="effect-cat-btn py-1 rounded-md transition bg-white text-indigo-600 shadow-sm" data-cat="all">全部特效</button>
-                            <button type="button" class="effect-cat-btn py-1 rounded-md transition text-slate-600 hover:text-slate-900" data-cat="moving">位置會變化</button>
-                            <button type="button" class="effect-cat-btn py-1 rounded-md transition text-slate-600 hover:text-slate-900" data-cat="fixed">固定位置</button>
-                        </div>
-                        <select id="quickEffectSelect" class="w-full text-xs font-semibold text-slate-700 border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
-                            <option value="none">無特效</option>
-                            <optgroup label="動畫位置會變化（飄浮 / 移動 / 圍繞）">
-                                <option value="gold-stars">🌟 黃色閃耀星光（十字星芒）</option>
-                                <option value="glow-stars">⭐ 發光小星星（黃橘暈光）</option>
-                                <option value="glow-hearts">💗 粉紅柔光愛心</option>
-                                <option value="jelly-hearts">💖 3D 果凍雙愛心</option>
-                                <option value="blue-pink-butterflies">🦋 藍粉色蝴蝶飛舞</option>
-                                <option value="snow-breeze">❄️ 雪片吹雪光影</option>
-                                <option value="crow-pass">🐦‍⬛ 烏鴉飛過（……）</option>
-                                <option value="fire">🔥 火星上升</option>
-                                <option value="snow">❄️ 冰雪飄落</option>
-                                <option value="rain">🌧️ 下雨效果</option>
-                                <option value="wind">🍃 冷風吹（風線/落葉）</option>
-                                <option value="question">❓ 問號漂浮</option>
-                                <option value="birds">🕊️ 小鳥飛過</option>
-                            </optgroup>
-                            <optgroup label="動畫在固定位置（原地閃爍 / 光束 / 邊框）">
-                                <option value="spotlight">💡 舞台聚光燈光束</option>
-                                <option value="gold-burst">✨ 金黃色散射光影</option>
-                                <option value="blue-burst">💠 藍色光電爆炸散射</option>
-                                <option value="lens-flare">💫 光暈光圈高光</option>
-                                <option value="purple-dream">🔮 紫色夢幻光絲</option>
-                                <option value="flame-wall">🔥 熊熊火焰（底部烈焰）</option>
-                                <option value="inferno">🌋 大火燃燒（紅橘邊框）</option>
-                                <option value="glass-crack">🕸️ 碎裂紋路（角落裂痕）</option>
-                                <option value="golden-fireworks">🌟 香檳金滿天煙花（周圍綻放）</option>
-                            </optgroup>
-                        </select>
                     </div>
                 </div>
 
