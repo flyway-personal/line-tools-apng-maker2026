@@ -301,29 +301,27 @@
                             <option value="none">無特效</option>
                             <optgroup label="高質感精繪特效（推薦）">
                                 <option value="gold-stars">🌟 黃色閃耀星光（十字星芒）</option>
-                                <option value="flame-single">🕯️ 單束火苗（層次火舌）</option>
                                 <option value="spotlight">💡 舞台聚光燈光束</option>
                                 <option value="flame-wall">🔥 熊熊火焰（多層次烈焰）</option>
                                 <option value="glass-crack">🕸️ 碎裂紋路（玻璃裂痕）</option>
                                 <option value="glow-stars">⭐ 發光小星星（黃橘暈光）</option>
+                                <option value="snow-breeze">❄️ 雪片吹雪光影</option>
+                                <option value="purple-firework">💜 藍紫色煙花爆炸</option>
+                                <option value="glow-hearts">💗 粉紅柔光愛心</option>
+                                <option value="jelly-hearts">💖 3D 果凍雙愛心</option>
+                                <option value="cute-heart-fw">🎆 可愛愛心煙花</option>
+                                <option value="crow-pass">🐦‍⬛ 烏鴉飛過（……）</option>
+                                <option value="willow-fireworks">✨ 彩色垂柳煙花</option>
+                                <option value="golden-fireworks">🌟 香檳金滿天煙花</option>
                             </optgroup>
                             <optgroup label="浪漫與節慶">
-                                <option value="hearts">💗 愛心飄浮</option>
-                                <option value="sparkles">✨ 星光閃爍</option>
-                                <option value="fireworks">🎆 煙火綻放</option>
-                                <option value="sparkler">🎇 花火（仙女棒）</option>
-                                <option value="christmas">🎄 耶誕歡樂（彩球/雪花）</option>
-                                <option value="newyear">🧧 新年快樂（紅包/金幣）</option>
-                                <option value="sakura">🌸 櫻花飄落</option>
                             </optgroup>
                             <optgroup label="氛圍與天氣">
                                 <option value="fire">🔥 火星上升</option>
                                 <option value="inferno">🌋 大火燃燒（邊框）</option>
                                 <option value="snow">❄️ 冰雪飄落</option>
-                                <option value="freeze">🧊 冰雪冷凍（霜凍邊框）</option>
                                 <option value="rain">🌧️ 下雨效果</option>
                                 <option value="wind">🍃 冷風吹（風線/落葉）</option>
-                                <option value="shatter">💥 玻璃碎片飛散</option>
                                 <option value="question">❓ 問號漂浮</option>
                                 <option value="birds">🕊️ 小鳥飛過</option>
                             </optgroup>
@@ -986,53 +984,54 @@
 
             ctx.save();
 
-            // 1. 高質感精繪特效（對應 6 款參考圖風格）
-            if (effectType === 'gold-stars') {
-                const starCount = Math.max(4, Math.round(intensity * 1.6));
-                for (let i = 0; i < starCount; i++) {
-                    const r1 = pseudoRand(i * 19.3 + 5), r2 = pseudoRand(i * 31.7 + 9), r3 = pseudoRand(i * 43.1 + 3);
-                    const x = outW * (0.08 + 0.84 * r1);
-                    const y = outH * (0.08 + 0.84 * r2);
-                    const pulse = 0.55 + 0.45 * Math.sin((progress + r3) * Math.PI * 2);
-                    const s = (10 + r3 * 16) * scaleRef * pulse;
-                    ctx.save();
-                    ctx.translate(x, y);
-                    ctx.globalAlpha = 0.35 + 0.65 * pulse;
-                    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.1);
-                    glow.addColorStop(0, 'rgba(255, 251, 204, 0.95)');
-                    glow.addColorStop(0.4, 'rgba(253, 211, 101, 0.45)');
-                    glow.addColorStop(1, 'rgba(253, 211, 101, 0)');
-                    ctx.fillStyle = glow;
-                    ctx.beginPath(); ctx.arc(0, 0, s * 1.1, 0, Math.PI * 2); ctx.fill();
-                    ctx.fillStyle = '#fff9db';
-                    ctx.beginPath();
-                    ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s * 0.72, 0);
-                    ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s * 0.72, 0);
-                    ctx.quadraticCurveTo(0, 0, 0, -s);
-                    ctx.fill();
-                    ctx.restore();
-                }
-                for (let i = 0; i < Math.max(6, intensity * 2); i++) {
-                    const r1 = pseudoRand(i * 7.1 + 11), r2 = pseudoRand(i * 13.9 + 17), r3 = pseudoRand(i * 29.3 + 23);
-                    ctx.save();
-                    ctx.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin((progress + r3) * Math.PI * 2));
-                    ctx.fillStyle = r3 > 0.5 ? '#ffffff' : '#fef08a';
-                    ctx.beginPath(); ctx.arc(outW * r1, outH * r2, Math.max(1.2, 2.5 * scaleRef), 0, Math.PI * 2); ctx.fill();
-                    ctx.restore();
+            // 1. 高質感精繪特效（紫色閃電 / 金色舞台 / 星辰藍點 / 五彩科技煙花 / 彩色星芒 / 吹雪旋風 / 藍紫煙花）
+            if (effectType === 'purple-lightning') {
+                const boltCount = Math.max(1, Math.min(3, Math.ceil(intensity / 3.5)));
+                for (let b = 0; b < boltCount; b++) {
+                    const seed = frameIdx * 17.3 + b * 41.7;
+                    const startX = outW * (0.2 + 0.6 * pseudoRand(b * 9.1 + 1));
+                    const startY = outH * 0.06;
+                    const endX = outW * (0.1 + 0.8 * pseudoRand(seed + 2));
+                    const endY = outH * (0.75 + 0.2 * pseudoRand(seed + 3));
+                    const drawBolt = (x1, y1, x2, y2, width, depth) => {
+                        const segs = depth === 0 ? 7 : 4;
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y1);
+                        let px = x1, py = y1;
+                        for (let s = 1; s < segs; s++) {
+                            const t = s / segs;
+                            const jitter = (pseudoRand(seed + s * 13.7 + depth * 99) - 0.5) * 42 * scaleRef;
+                            const nx = x1 + (x2 - x1) * t + jitter;
+                            const ny = y1 + (y2 - y1) * t + jitter * 0.35;
+                            ctx.lineTo(nx, ny);
+                            if (depth === 0 && s % 2 === 0) {
+                                const bx = nx + (pseudoRand(seed + s * 5) - 0.5) * 90 * scaleRef;
+                                const by = ny + (35 + pseudoRand(seed + s * 7) * 50) * scaleRef;
+                                drawBolt(nx, ny, bx, by, width * 0.45, 1);
+                            }
+                            px = nx; py = ny;
+                        }
+                        ctx.lineTo(x2, y2);
+                        ctx.shadowColor = '#a855f7';
+                        ctx.shadowBlur = Math.max(10, 18 * scaleRef);
+                        ctx.strokeStyle = depth === 0 ? '#f3e8ff' : '#d8b4fe';
+                        ctx.lineWidth = Math.max(1, width * scaleRef);
+                        ctx.stroke();
+                    };
+                    drawBolt(startX, startY, endX, endY, 3.2, 0);
                 }
                 ctx.restore();
                 return;
-            } else if (effectType === 'flame-single' || effectType === 'flame-wall') {
-                const isWall = effectType === 'flame-wall';
-                const flameNum = isWall ? Math.max(5, Math.round(intensity * 1.2)) : Math.max(1, Math.min(3, Math.ceil(intensity * 0.25)));
+            } else if (effectType === 'flame-wall') {
+                const flameNum = Math.max(5, Math.round(intensity * 1.2));
                 for (let i = 0; i < flameNum; i++) {
-                    const r1 = isWall ? (i / Math.max(1, flameNum - 1)) : (0.5 + (i - (flameNum - 1) / 2) * 0.22);
+                    const r1 = i / Math.max(1, flameNum - 1);
                     const r2 = pseudoRand(i * 17.3 + 2);
-                    const sway = Math.sin((progress + r2) * Math.PI * 2) * (isWall ? 14 : 10) * scaleRef;
-                    const baseW = (isWall ? (46 + r2 * 28) : (44 + r2 * 16)) * scaleRef;
-                    const baseH = (isWall ? (85 + r2 * 70) : (105 + r2 * 28)) * scaleRef;
-                    const bx = outW * (isWall ? (0.04 + 0.92 * r1) : r1);
-                    const by = outH * (isWall ? 1.03 : 0.96);
+                    const sway = Math.sin((progress + r2) * Math.PI * 2) * 14 * scaleRef;
+                    const baseW = (46 + r2 * 28) * scaleRef;
+                    const baseH = (85 + r2 * 70) * scaleRef;
+                    const bx = outW * (0.04 + 0.92 * r1);
+                    const by = outH * 1.03;
 
                     const drawTongue = (w, h, color, alpha, xShift) => {
                         ctx.save();
@@ -1051,6 +1050,244 @@
                     drawTongue(baseW, baseH, ['rgba(220,38,38,0.85)', 'rgba(249,115,22,0.75)', 'rgba(239,68,68,0.0)'], 0.9, 0);
                     drawTongue(baseW * 0.72, baseH * 0.78, ['rgba(249,115,22,0.95)', 'rgba(251,146,60,0.85)', 'rgba(253,186,116,0.05)'], 0.95, sway * 0.15);
                     drawTongue(baseW * 0.42, baseH * 0.52, ['rgba(253,224,71,0.95)', 'rgba(254,240,138,0.85)', 'rgba(255,255,255,0.0)'], 0.95, -sway * 0.1);
+                }
+                ctx.restore();
+                return;
+            } else if (effectType === 'snow-breeze') {
+                // 雪片吹雪光影：白色弧形氣流光帶 + 飛舞雪花 + 星芒
+                const drift = Math.sin(progress * Math.PI * 2) * 18 * scaleRef;
+                ctx.save();
+                ctx.globalAlpha = 0.65;
+                for (let b = 0; b < 5; b++) {
+                    const yOff = (b - 2) * 7 * scaleRef;
+                    const grad = ctx.createLinearGradient(outW * 0.15, outH * 0.5, outW * 0.92, outH * 0.42);
+                    grad.addColorStop(0, 'rgba(255,255,255,0)');
+                    grad.addColorStop(0.45, 'rgba(255,255,255,0.85)');
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = Math.max(1.2, (2.2 - b * 0.25) * scaleRef);
+                    ctx.beginPath();
+                    ctx.moveTo(outW * 0.12 + drift * 0.3, outH * 0.48 + yOff);
+                    ctx.bezierCurveTo(outW * 0.4, outH * 0.66 + yOff, outW * 0.68, outH * 0.62 + yOff, outW * 0.92 + drift * 0.3, outH * 0.38 + yOff);
+                    ctx.stroke();
+                }
+                const snowNum = Math.max(5, Math.round(intensity * 1.4));
+                for (let i = 0; i < snowNum; i++) {
+                    const r1 = pseudoRand(i * 13.7 + 1), r2 = pseudoRand(i * 29.1 + 5);
+                    const x = ((outW * r1) + progress * outW * 0.7) % outW;
+                    const y = outH * (0.2 + 0.65 * r2) + Math.sin((progress + r1) * Math.PI * 2) * 10 * scaleRef;
+                    const fSize = Math.max(10, Math.round((12 + r2 * 18) * scaleRef));
+                    ctx.globalAlpha = 0.75 + 0.25 * Math.sin((progress + r2) * Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `${fSize}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(i % 3 === 0 ? '❄' : '•', x, y);
+                }
+                ctx.restore();
+                return;
+            } else if (effectType === 'purple-firework') {
+                // 藍紫色煙花爆炸：放射光束 + 白色星芒 + 上升尾跡
+                const cx = outW * 0.5, cy = outH * 0.42;
+                const burst = 0.65 + 0.35 * ((progress + 0.2) % 1);
+                const rayCount = Math.max(16, intensity * 3);
+                ctx.save();
+                for (let i = 0; i < rayCount; i++) {
+                    const ang = (Math.PI * 2 * i) / rayCount;
+                    const len = (50 + pseudoRand(i * 7.3) * 35) * scaleRef * burst;
+                    const ex = cx + Math.cos(ang) * len;
+                    const ey = cy + Math.sin(ang) * len;
+                    const grad = ctx.createLinearGradient(cx, cy, ex, ey);
+                    grad.addColorStop(0, 'rgba(139,92,246,0.1)');
+                    grad.addColorStop(0.7, i % 3 === 0 ? 'rgba(217,70,239,0.9)' : 'rgba(99,102,241,0.9)');
+                    grad.addColorStop(1, 'rgba(165,180,252,0.95)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = Math.max(1.5, 2.8 * scaleRef);
+                    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+                    ctx.fillStyle = i % 2 === 0 ? '#a5b4fc' : '#f0abfc';
+                    ctx.beginPath(); ctx.arc(ex, ey, Math.max(1.8, 3.2 * scaleRef), 0, Math.PI * 2); ctx.fill();
+                }
+                // 白色閃光十字星芒
+                for (let s = 0; s < 4; s++) {
+                    const ang = s * Math.PI * 0.5 + progress * 0.6;
+                    const sx = cx + Math.cos(ang) * 58 * scaleRef * burst;
+                    const sy = cy + Math.sin(ang) * 50 * scaleRef * burst;
+                    const st = (10 + (s % 2) * 5) * scaleRef;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy - st); ctx.quadraticCurveTo(sx, sy, sx + st, sy);
+                    ctx.quadraticCurveTo(sx, sy, sx, sy + st); ctx.quadraticCurveTo(sx, sy, sx - st, sy);
+                    ctx.quadraticCurveTo(sx, sy, sx, sy - st);
+                    ctx.fill();
+                }
+                // 底部上升光軌
+                [[-10, 0.85], [6, 0.72], [-2, 0.62]].forEach(([dx, frac], idx) => {
+                    const ty = outH * (frac - ((progress * 0.35 + idx * 0.1) % 0.25));
+                    ctx.strokeStyle = 'rgba(129,140,248,0.85)';
+                    ctx.lineWidth = 2.2 * scaleRef;
+                    ctx.beginPath(); ctx.moveTo(cx + dx * scaleRef, ty + 22 * scaleRef); ctx.lineTo(cx + dx * scaleRef, ty); ctx.stroke();
+                    ctx.fillStyle = '#818cf8';
+                    ctx.beginPath(); ctx.arc(cx + dx * scaleRef, ty, 3.5 * scaleRef, 0, Math.PI * 2); ctx.fill();
+                });
+                ctx.restore();
+                return;
+            } else if (effectType === 'glow-hearts' || effectType === 'jelly-hearts') {
+                // 粉紅柔光愛心 / 3D 果凍雙愛心（全畫面飄浮）
+                const isJelly = effectType === 'jelly-hearts';
+                const num = Math.max(3, Math.round(intensity * 1.1));
+                const drawHeartShape = (x, y, s, fill, stroke, gloss) => {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.35);
+                    ctx.bezierCurveTo(-s * 0.9, -s * 0.35, -s * 0.55, -s * 0.95, 0, -s * 0.38);
+                    ctx.bezierCurveTo(s * 0.55, -s * 0.95, s * 0.9, -s * 0.35, 0, s * 0.35);
+                    ctx.closePath();
+                    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(2, s * 0.16); ctx.stroke(); }
+                    ctx.fillStyle = fill;
+                    ctx.fill();
+                    if (gloss) {
+                        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                        ctx.beginPath(); ctx.ellipse(-s * 0.24, -s * 0.36, s * 0.16, s * 0.08, -0.5, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.restore();
+                };
+                for (let i = 0; i < num; i++) {
+                    const r1 = pseudoRand(i * 15.3 + 2), r2 = pseudoRand(i * 27.9 + 6), r3 = pseudoRand(i * 41.1 + 9);
+                    const x = outW * (0.12 + 0.76 * r1) + Math.sin((progress + r3) * Math.PI * 2) * 14 * scaleRef;
+                    const y = outH * (0.95 - ((r2 + progress) % 1));
+                    const s = (20 + r3 * 22) * scaleRef;
+                    const tilt = Math.sin((progress + r1) * Math.PI * 2) * 0.22;
+                    ctx.save();
+                    ctx.translate(x, y); ctx.rotate(tilt);
+                    const grad = ctx.createRadialGradient(-s * 0.2, -s * 0.2, s * 0.1, 0, 0, s);
+                    if (isJelly && i % 2 === 1) {
+                        grad.addColorStop(0, '#fde047'); grad.addColorStop(0.55, '#fb923c'); grad.addColorStop(1, '#ea580c');
+                        drawHeartShape(0, 0, s * 0.85, grad, null, true);
+                    } else if (isJelly) {
+                        grad.addColorStop(0, '#f9a8d4'); grad.addColorStop(0.55, '#ec4899'); grad.addColorStop(1, '#db2777');
+                        drawHeartShape(0, 0, s, grad, null, true);
+                    } else {
+                        grad.addColorStop(0, '#fb7185'); grad.addColorStop(1, '#f43f5e');
+                        ctx.shadowColor = 'rgba(251,113,133,0.6)'; ctx.shadowBlur = 10 * scaleRef;
+                        drawHeartShape(0, 0, s, grad, 'rgba(255,241,242,0.85)', false);
+                    }
+                    ctx.restore();
+                }
+                ctx.restore();
+                return;
+            } else if (effectType === 'cute-heart-fw') {
+                // 可愛愛心煙花：中心粉紅愛心 + 粉紅/黃/淺藍放射水滴 + 星星
+                const cx = outW * 0.5, cy = outH * 0.45;
+                const scale = 0.72 + 0.28 * Math.sin(progress * Math.PI);
+                const colors = ['#f472b6', '#fde047', '#7dd3fc'];
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(scale, scale);
+                for (let i = 0; i < 16; i++) {
+                    const ang = (Math.PI * 2 * i) / 16 + progress * 0.12;
+                    const len = (55 + (i % 3) * 18) * scaleRef;
+                    ctx.save();
+                    ctx.rotate(ang);
+                    ctx.fillStyle = colors[i % 3];
+                    ctx.beginPath();
+                    ctx.moveTo(16 * scaleRef, 0);
+                    ctx.quadraticCurveTo(len * 0.65, -7 * scaleRef, len, 0);
+                    ctx.quadraticCurveTo(len * 0.65, 7 * scaleRef, 16 * scaleRef, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = '#f9a8d4';
+                ctx.beginPath();
+                const hs = 22 * scaleRef;
+                ctx.moveTo(0, hs * 0.4);
+                ctx.bezierCurveTo(-hs * 0.9, -hs * 0.35, -hs * 0.55, -hs * 0.95, 0, -hs * 0.38);
+                ctx.bezierCurveTo(hs * 0.55, -hs * 0.95, hs * 0.9, -hs * 0.35, 0, hs * 0.4);
+                ctx.fill();
+                ctx.restore();
+                return;
+            } else if (effectType === 'crow-pass') {
+                // 烏鴉飛過（附帶經典 …… 點點）
+                const num = Math.max(1, Math.min(3, Math.ceil(intensity / 4)));
+                for (let i = 0; i < num; i++) {
+                    const p = (progress + i * 0.35) % 1;
+                    const x = outW * (1.15 - p * 1.45);
+                    const y = outH * (0.28 + i * 0.18) + Math.sin(p * Math.PI * 6) * 8 * scaleRef;
+                    const s = 18 * scaleRef;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    // 黑色身體與翅膀
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.9, s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                    const flap = Math.sin(p * Math.PI * 10) * s * 0.35;
+                    ctx.beginPath(); ctx.moveTo(-s * 0.2, 0); ctx.lineTo(s * 0.15, -s * 0.95 + flap); ctx.lineTo(s * 0.45, 0); ctx.fill();
+                    // 黃色鳥喙
+                    ctx.fillStyle = '#facc15';
+                    ctx.beginPath(); ctx.moveTo(-s * 0.8, -s * 0.15); ctx.lineTo(-s * 1.4, 0); ctx.lineTo(-s * 0.8, s * 0.18); ctx.fill();
+                    // 大圓眼
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(-s * 0.52, -s * 0.18, s * 0.24, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath(); ctx.arc(-s * 0.58, -s * 0.18, s * 0.08, 0, Math.PI * 2); ctx.fill();
+                    // 身後 …… 虛線點點
+                    for (let d = 1; d <= 5; d++) {
+                        ctx.beginPath(); ctx.arc(s * (1.1 + d * 0.42), 0, Math.max(1.5, 2.4 * scaleRef), 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.restore();
+                }
+                ctx.restore();
+                return;
+            } else if (effectType === 'willow-fireworks') {
+                // 彩色垂柳煙花（藍、金、綠弧線 + 十字星）
+                const clusters = [
+                    { x: 0.24, y: 0.38, col: '#67e8f9' },
+                    { x: 0.52, y: 0.28, col: '#fde047' },
+                    { x: 0.78, y: 0.42, col: '#60a5fa' },
+                    { x: 0.62, y: 0.62, col: '#86efac' }
+                ];
+                clusters.forEach((cl, ci) => {
+                    const cx = outW * cl.x, cy = outH * cl.y;
+                    const p = (progress + ci * 0.25) % 1;
+                    const spread = (32 + p * 24) * scaleRef;
+                    ctx.save();
+                    ctx.globalAlpha = 1 - p * 0.45;
+                    ctx.strokeStyle = cl.col;
+                    ctx.lineWidth = Math.max(1.5, 2.4 * scaleRef);
+                    for (let k = 0; k < 10; k++) {
+                        const dx = (k - 4.5) * (spread * 0.24);
+                        const dy = spread * (0.8 + pseudoRand(ci * 20 + k) * 0.5);
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.quadraticCurveTo(cx + dx * 0.9, cy - spread * 0.35, cx + dx, cy + dy);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                });
+                ctx.restore();
+                return;
+            } else if (effectType === 'golden-fireworks') {
+                // 香檳金滿天煙花
+                const count = Math.max(4, Math.round(intensity * 0.9));
+                for (let i = 0; i < count; i++) {
+                    const cx = outW * (0.12 + 0.76 * pseudoRand(i * 19.1 + 3));
+                    const cy = outH * (0.16 + 0.68 * pseudoRand(i * 31.7 + 7));
+                    const p = (progress + pseudoRand(i * 11.3)) % 1;
+                    const r = (18 + pseudoRand(i * 23.5) * 28) * scaleRef * (0.65 + p * 0.55);
+                    ctx.save();
+                    ctx.globalAlpha = 0.85 * (1 - p * 0.5);
+                    ctx.strokeStyle = '#fef3c7';
+                    ctx.lineWidth = Math.max(1, 1.8 * scaleRef);
+                    const spokes = 14;
+                    for (let k = 0; k < spokes; k++) {
+                        const a = (Math.PI * 2 * k) / spokes;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + Math.cos(a) * r * 0.25, cy + Math.sin(a) * r * 0.25);
+                        ctx.quadraticCurveTo(cx + Math.cos(a) * r * 0.65, cy + Math.sin(a) * r * 0.65, cx + Math.cos(a) * r, cy + Math.sin(a) * r + 4 * scaleRef);
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.5, 2.5 * scaleRef), 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
                 }
                 ctx.restore();
                 return;
@@ -1112,15 +1349,15 @@
             } else if (effectType === 'glow-stars') {
                 const starNum = Math.max(5, Math.round(intensity * 1.4));
                 for (let i = 0; i < starNum; i++) {
-                    const frac = i / Math.max(1, starNum - 1);
-                    const r1 = pseudoRand(i * 13.3 + 2), r2 = pseudoRand(i * 21.7 + 4);
-                    const x = outW * (0.1 + 0.8 * frac + (r1 - 0.5) * 0.22);
-                    const y = outH * (0.86 - 0.72 * frac + (r2 - 0.5) * 0.24);
+                    const r1 = pseudoRand(i * 13.3 + 2), r2 = pseudoRand(i * 21.7 + 4), r3 = pseudoRand(i * 31.1 + 6);
+                    const driftX = Math.sin((progress + r3) * Math.PI * 2) * 28 * scaleRef;
+                    const x = (outW * (0.08 + 0.84 * r1) + driftX + outW) % outW;
+                    const y = outH * (0.98 - (r2 + progress * (0.75 + r1 * 0.5)) % 1);
                     const pulse = 0.7 + 0.3 * Math.sin((progress + r1) * Math.PI * 2);
                     const s = (9 + r2 * 13) * scaleRef * pulse;
                     ctx.save();
                     ctx.translate(x, y);
-                    ctx.rotate((r1 - 0.5) * 0.5);
+                    ctx.rotate(progress * Math.PI * 2 * (r1 > 0.5 ? 1 : -1) * 0.5 + r1);
                     ctx.shadowColor = i % 3 === 0 ? '#f97316' : '#facc15';
                     ctx.shadowBlur = Math.max(8, s * 1.1);
                     ctx.fillStyle = '#fef08a';
@@ -1148,22 +1385,14 @@
                 grad.addColorStop(1, 'rgba(250,204,21,0)');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, outW, outH);
-            } else if (effectType === 'freeze') {
-                const grad = ctx.createRadialGradient(outW / 2, outH / 2, outW * 0.22, outW / 2, outH / 2, Math.max(outW, outH) * 0.72);
-                grad.addColorStop(0, 'rgba(186,230,253,0)');
-                grad.addColorStop(1, 'rgba(56,189,248,0.48)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, outW, outH);
             }
 
             // 3. 一般 Emoji / 粒子類特效
             const emojiMap = {
-                hearts: '💗', sparkles: '✨', fireworks: '🎆', sparkler: '🎇',
-                christmas: '🎄', newyear: '🧧', sakura: '🌸', fire: '🔥',
-                inferno: '🔥', snow: '❄️', freeze: '🧊', rain: '💧',
-                wind: '🍃', shatter: '💎', question: '❓', birds: '🕊️'
+                hearts: '💗', sakura: '🌸', fire: '🔥', inferno: '🔥',
+                snow: '❄️', rain: '💧', wind: '🍃', question: '❓', birds: '🕊️'
             };
-            const symbol = emojiMap[effectType] || '✨';
+            const symbol = emojiMap[effectType] || '💗';
             const count = Math.max(2, Math.round(intensity * 1.4));
             for (let i = 0; i < count; i++) {
                 const r1 = pseudoRand(i * 11.7 + 3), r2 = pseudoRand(i * 23.1 + 7), r3 = pseudoRand(i * 37.9 + 5);
@@ -1174,6 +1403,7 @@
                     x = x + Math.sin((progress + r3) * Math.PI * 2) * 14 * scaleRef;
                 } else if (effectType === 'hearts' || effectType === 'fire' || effectType === 'inferno' || effectType === 'question') {
                     y = (outH * (0.95 - (r2 + progress) % 1));
+                    x = x + Math.sin((progress + r3) * Math.PI * 2) * 10 * scaleRef;
                 } else if (effectType === 'wind' || effectType === 'birds') {
                     x = ((outW * r1) + progress * outW) % outW;
                     y = outH * (0.15 + 0.65 * r2) + Math.sin((progress + r3) * Math.PI * 2) * 10 * scaleRef;
