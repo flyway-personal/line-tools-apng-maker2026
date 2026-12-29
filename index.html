@@ -328,7 +328,7 @@
                                     <button type="button" id="btnResetAllOffsets" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-red-600 hover:bg-red-50">重設全部</button>
                                 </div>
                             </div>
-                            <div id="alignFrameStrip" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+                            <div id="alignFrameStrip" class="grid grid-cols-4 gap-2 pb-1"></div>
                             <div class="flex items-center gap-3 pt-1">
                                 <div class="grid grid-cols-3 gap-1">
                                     <div></div>
@@ -365,19 +365,42 @@
                             </div>
                             <select id="selectEffectType" class="w-full text-sm border border-purple-300 rounded-xl px-3 py-2 bg-white text-slate-800 font-medium">
                                 <option value="none">無特效</option>
-                                <option value="heart">❤️ 愛心飄浮</option>
-                                <option value="sparkle">✨ 星光閃爍</option>
-                                <option value="fire">🔥 火焰燃燒</option>
-                                <option value="ice">❄️ 冰雪飄落</option>
-                                <option value="rain">🌧️ 下雨效果</option>
-                                <option value="sakura">🌸 櫻花飄落</option>
+                                <optgroup label="浪漫與節慶">
+                                    <option value="heart">❤️ 愛心飄浮</option>
+                                    <option value="sparkle">✨ 星光閃爍</option>
+                                    <option value="sakura">🌸 櫻花飄落</option>
+                                    <option value="firework">🎆 煙火綻放</option>
+                                    <option value="sparkler">🎇 花火（仙女棒）</option>
+                                    <option value="christmas">🎄 耶誕裝飾</option>
+                                    <option value="newyear">🧧 新年喜氣</option>
+                                </optgroup>
+                                <optgroup label="元素與情緒">
+                                    <option value="fire">🔥 火焰燃燒</option>
+                                    <option value="inferno">🌋 大火燃燒</option>
+                                    <option value="ice">❄️ 冰雪飄落</option>
+                                    <option value="freeze">🧊 冰雪冷凍</option>
+                                    <option value="rain">🌧️ 下雨效果</option>
+                                    <option value="wind">💨 冷風吹</option>
+                                    <option value="glass">🔨 玻璃破碎</option>
+                                    <option value="question">❓ 問號漂浮</option>
+                                    <option value="bird">🐦 小鳥飛過</option>
+                                </optgroup>
                             </select>
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-purple-800 font-medium">特效強度 / 數量</span>
-                                    <span id="valEffectIntensity" class="font-bold text-purple-900">5</span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-purple-800 font-medium">特效數量</span>
+                                        <span id="valEffectIntensity" class="font-bold text-purple-900">5</span>
+                                    </div>
+                                    <input type="range" id="rangeEffectIntensity" min="1" max="10" value="5" class="w-full">
                                 </div>
-                                <input type="range" id="rangeEffectIntensity" min="1" max="10" value="5" class="w-full">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-purple-800 font-medium">特效大小</span>
+                                        <span id="valEffectSize" class="font-bold text-purple-900">100%</span>
+                                    </div>
+                                    <input type="range" id="rangeEffectSize" min="40" max="250" step="10" value="100" class="w-full">
+                                </div>
                             </div>
                         </div>
 
@@ -391,11 +414,13 @@
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">文字框位置</label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">文字框位置 / 方向</label>
                                 <select id="selectTextPos" class="w-full text-sm border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
-                                    <option value="bottom">下方預留框</option>
-                                    <option value="top">上方預留框</option>
-                                    <option value="auto">自動（置底覆蓋）</option>
+                                    <option value="bottom">下方預留框（橫排）</option>
+                                    <option value="top">上方預留框（橫排）</option>
+                                    <option value="auto">自動置底覆蓋（橫排）</option>
+                                    <option value="right-vertical">右側預留框（直立）</option>
+                                    <option value="left-vertical">左側預留框（直立）</option>
                                 </select>
                             </div>
                             <div>
@@ -411,6 +436,7 @@
                             <label class="block text-xs font-bold text-slate-700 mb-1">文字動態變化（縮放 / 彈跳 / 浮動）</label>
                             <select id="selectTextAnim" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white font-medium">
                                 <option value="none">無（靜態文字）</option>
+                                <option value="wave-zoom">🌊 波浪逐字放大（依序變大還原）</option>
                                 <option value="pulse">💓 心跳縮放（變大變小）</option>
                                 <option value="zoom-in">🔍 逐漸放大登場</option>
                                 <option value="bounce">🏀 彈跳搖擺</option>
@@ -421,7 +447,7 @@
                         <div class="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                             <div>
                                 <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-700 font-medium">預留文字框高度</span>
+                                    <span class="text-slate-700 font-medium">預留文字框高度 / 寬度</span>
                                     <span id="valTextRatio" class="font-bold">24%</span>
                                 </div>
                                 <input type="range" id="rangeTextRatio" min="12" max="45" value="24" class="w-full">
@@ -442,14 +468,22 @@
                                     <input type="range" id="rangeStrokeWidth" min="0" max="24" value="6" class="w-full">
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between text-xs pt-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
                                 <label class="flex items-center gap-1.5 cursor-pointer">
                                     <span class="text-slate-600">字色</span>
-                                    <input type="color" id="fontColor" value="#1e293b" class="w-6 h-6 rounded border-0 p-0">
+                                    <input type="color" id="fontColor" value="#1e293b" class="w-6 h-6 rounded border-0 p-0 cursor-pointer">
                                 </label>
                                 <label class="flex items-center gap-1.5 cursor-pointer">
                                     <span class="text-slate-600">描邊</span>
-                                    <input type="color" id="strokeColor" value="#ffffff" class="w-6 h-6 rounded border-0 p-0">
+                                    <input type="color" id="strokeColor" value="#ffffff" class="w-6 h-6 rounded border-0 p-0 cursor-pointer">
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer" title="文字發光或特效強調顏色">
+                                    <span class="text-purple-700 font-bold">特效色</span>
+                                    <input type="color" id="textEffectColor" value="#f59e0b" class="w-6 h-6 rounded border-0 p-0 cursor-pointer">
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" id="chkTextEffectGlow" class="w-4 h-4 rounded text-purple-600">
+                                    <span>發光</span>
                                 </label>
                                 <label class="flex items-center gap-1.5 cursor-pointer">
                                     <input type="checkbox" id="chkTextBg" class="w-4 h-4 rounded text-line">
@@ -668,6 +702,8 @@
             selectEffectType: document.getElementById('selectEffectType'),
             rangeEffectIntensity: document.getElementById('rangeEffectIntensity'),
             valEffectIntensity: document.getElementById('valEffectIntensity'),
+            rangeEffectSize: document.getElementById('rangeEffectSize'),
+            valEffectSize: document.getElementById('valEffectSize'),
             inputText: document.getElementById('inputText'),
             charCountInfo: document.getElementById('charCountInfo'),
             selectTextPos: document.getElementById('selectTextPos'),
@@ -681,6 +717,8 @@
             valStrokeWidth: document.getElementById('valStrokeWidth'),
             fontColor: document.getElementById('fontColor'),
             strokeColor: document.getElementById('strokeColor'),
+            textEffectColor: document.getElementById('textEffectColor'),
+            chkTextEffectGlow: document.getElementById('chkTextEffectGlow'),
             chkTextBg: document.getElementById('chkTextBg'),
             rangeFps: document.getElementById('rangeFps'),
             valFps: document.getElementById('valFps'),
@@ -700,11 +738,11 @@
             specFileSizeText: document.getElementById('specFileSizeText'),
             specFileSizeBadge: document.getElementById('specFileSizeBadge'),
             btnExportApng: document.getElementById('btnExportApng'),
-            btnQuickApng: document.getElementById('btnQuickApng'),
             btnExportZip: document.getElementById('btnExportZip'),
             btnPlayPause: document.getElementById('btnPlayPause'),
             playIcon: document.getElementById('playIcon'),
             playText: document.getElementById('playText'),
+            btnQuickApng: document.getElementById('btnQuickApng'),
             toast: document.getElementById('toast'),
             toastIcon: document.getElementById('toastIcon'),
             toastMsg: document.getElementById('toastMsg')
@@ -712,87 +750,116 @@
 
         let toastTimer = null;
         function showToast(msg, icon = 'ℹ️') {
+            if (!el.toast) return;
             el.toastMsg.textContent = msg;
             el.toastIcon.textContent = icon;
-            el.toast.classList.remove('opacity-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.toast.classList.add('opacity-0'), 2800);
+            el.toast.classList.remove('opacity-0', 'pointer-events-none');
+            el.toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.toast.classList.remove('opacity-100');
+                el.toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
         }
 
         function setPlaying(playing) {
-            state.isPlaying = playing;
-            el.playIcon.textContent = playing ? '⏸' : '▶';
-            el.playText.textContent = playing ? '暫停預覽' : '繼續播放';
-            el.stagePlayIcon.textContent = playing ? '⏸' : '▶';
-            el.stagePlayText.textContent = playing ? '暫停' : '播放';
+            state.isPlaying = !!playing;
+            if (el.playIcon) el.playIcon.textContent = state.isPlaying ? '⏸' : '▶';
+            if (el.playText) el.playText.textContent = state.isPlaying ? '暫停預覽' : '播放預覽';
+            if (el.stagePlayIcon) el.stagePlayIcon.textContent = state.isPlaying ? '⏸' : '▶';
+            if (el.stagePlayText) el.stagePlayText.textContent = state.isPlaying ? '暫停' : '播放';
         }
 
-        function switchPreviewTab(target) {
-            document.querySelectorAll('.preview-tab').forEach(btn => {
-                const active = btn.dataset.preview === target;
-                btn.classList.toggle('bg-white', active);
-                btn.classList.toggle('text-slate-900', active);
-                btn.classList.toggle('shadow-sm', active);
-                btn.classList.toggle('text-slate-500', !active);
+        function switchPreviewTab(tab) {
+            document.querySelectorAll('.preview-tab').forEach(b => {
+                const active = b.dataset.preview === tab;
+                b.classList.toggle('bg-white', active);
+                b.classList.toggle('text-slate-900', active);
+                b.classList.toggle('shadow-sm', active);
+                b.classList.toggle('text-slate-500', !active);
             });
-            el.animCanvas.classList.toggle('hidden', target !== 'anim');
-            document.getElementById('dragHintBadge').classList.toggle('hidden', target !== 'anim');
-            el.sourceWrap.classList.toggle('hidden', target !== 'source');
-            el.gridWrap.classList.toggle('hidden', target !== 'grid');
+            el.animCanvas.classList.toggle('hidden', tab !== 'anim');
+            const hint = document.getElementById('dragHintBadge');
+            if (hint) hint.classList.toggle('hidden', tab !== 'anim');
+            el.sourceWrap.classList.toggle('hidden', tab !== 'source');
+            el.gridWrap.classList.toggle('hidden', tab !== 'grid');
         }
 
-        function switchControlTab(target) {
-            document.querySelectorAll('.ctrl-tab').forEach(btn => {
-                const active = btn.dataset.tab === target;
-                btn.classList.toggle('text-line', active);
-                btn.classList.toggle('border-line', active);
-                btn.classList.toggle('bg-white', active);
-                btn.classList.toggle('text-slate-500', !active);
-                btn.classList.toggle('border-transparent', !active);
+        function switchControlTab(tab) {
+            document.querySelectorAll('.ctrl-tab').forEach(b => {
+                const active = b.dataset.tab === tab;
+                b.classList.toggle('text-line', active);
+                b.classList.toggle('border-line', active);
+                b.classList.toggle('bg-white', active);
+                b.classList.toggle('text-slate-500', !active);
+                b.classList.toggle('border-transparent', !active);
             });
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+            document.querySelectorAll('.tab-panel').forEach(p => {
+                p.classList.toggle('hidden', p.id !== `tab-${tab}`);
             });
-        }
-
-        function hexToRgb(hex) {
-            const res = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-            return res ? { r: parseInt(res[1], 16), g: parseInt(res[2], 16), b: parseInt(res[3], 16) } : { r: 0, g: 230, b: 118 };
-        }
-        function rgbToHex(r, g, b) {
-            return "#" + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
         }
 
         function getGridConfig() {
-            const p = el.selectGridPreset.value;
-            if (p === '2x3') return { cols: 2, rows: 3 };
-            if (p === '4x2') return { cols: 4, rows: 2 };
-            if (p === '2x4') return { cols: 2, rows: 4 };
-            return { cols: 3, rows: 2 };
+            const [cols, rows] = (el.selectGridPreset.value || '3x2').split('x').map(Number);
+            return { cols: cols || 3, rows: rows || 2 };
         }
 
-        // 依選擇的貼圖格式回傳規範資訊
-        function getFormatSpec(sizeStr) {
-            if (sizeStr === '180x180') return { name: '動態表情貼', maxW: 180, maxH: 180, maxKb: 300, tip: '動態表情貼標準尺寸：180 × 180 px，單張 ≤ 300 KB。' };
-            if (sizeStr === '480x480') return { name: '彈出式動態貼圖', maxW: 480, maxH: 480, maxKb: 300, tip: '彈出式動態貼圖 (APNG)：最大 480 × 480 px。' };
-            if (sizeStr === '960x960') return { name: '全螢幕動態貼圖', maxW: 960, maxH: 960, maxKb: 300, tip: '全螢幕動態貼圖 (APNG)：最大 960 × 960 px（建議適度簡化顏色以控制檔案大小）。' };
-            return { name: '標準動態貼圖', maxW: 320, maxH: 270, maxKb: 300, tip: '適用一般 LINE 動態貼圖（W 320 × H 270 px）。' };
+        function hexToRgb(hex) {
+            const h = (hex || '#000000').replace('#', '');
+            const num = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
         }
 
-        // 確定性偽亂數（讓同一組動畫的特效位置穩定且能無縫循環）
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => Math.max(0, Math.min(255, x)).toString(16).padStart(2, '0')).join('');
+        }
+
         function pseudoRand(seed) {
-            const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+            const x = Math.sin(seed * 12.9898) * 43758.5453;
             return x - Math.floor(x);
         }
 
-        // 繪製內建動態粒子特效層
-        function drawParticleEffects(ctx, outW, outH, frameIdx, totalFrames, effectType, intensity) {
+        function getFormatSpec(val) {
+            const specs = {
+                '320x270': { maxW: 320, maxH: 270, tip: '適用一般 LINE 動態貼圖（W 320 × H 270 px）。' },
+                '180x180': { maxW: 180, maxH: 180, tip: '適用 LINE 動態表情貼（固定 180 × 180 px）。' },
+                '480x480': { maxW: 480, maxH: 480, tip: '適用 LINE 彈出式動態貼圖（最大 480 × 480 px）。' },
+                '960x960': { maxW: 960, maxH: 960, tip: '適用 LINE 全螢幕動態貼圖（最大 960 × 960 px）。' },
+                '300x270': { maxW: 320, maxH: 270, tip: '緊湊尺寸動態貼圖（300 × 270 px）。' },
+                '270x270': { maxW: 320, maxH: 270, tip: '正方形動態貼圖（270 × 270 px）。' }
+            };
+            return specs[val] || specs['320x270'];
+        }
+
+        // 繪製內建動態粒子特效層（支援獨立數量與大小）
+        function drawParticleEffects(ctx, outW, outH, frameIdx, totalFrames, effectType, intensity, sizePct = 100) {
             if (effectType === 'none' || !intensity) return;
             const progress = frameIdx / Math.max(1, totalFrames);
-            const scaleRef = Math.min(outW, outH) / 270;
-            const count = Math.max(4, Math.round(intensity * 3));
+            const sizeMult = Math.max(0.2, (Number(sizePct) || 100) / 100);
+            const scaleRef = (Math.min(outW, outH) / 270) * sizeMult;
+            const count = Math.max(1, Math.round(intensity * 2.5));
 
             ctx.save();
+            // 全域邊框類特效（大火燃燒、冰雪冷凍）
+            if (effectType === 'freeze') {
+                ctx.save();
+                const grad = ctx.createRadialGradient(outW / 2, outH / 2, Math.min(outW, outH) * 0.28, outW / 2, outH / 2, Math.max(outW, outH) * 0.72);
+                grad.addColorStop(0, 'rgba(186, 230, 253, 0)');
+                grad.addColorStop(1, 'rgba(56, 189, 248, 0.42)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, outW, outH);
+                ctx.restore();
+            } else if (effectType === 'inferno') {
+                ctx.save();
+                const grad = ctx.createLinearGradient(0, outH, 0, outH * 0.25);
+                grad.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
+                grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.22)');
+                grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, outW, outH);
+                ctx.restore();
+            }
+
             for (let i = 0; i < count; i++) {
                 const r1 = pseudoRand(i * 11.3 + 1);
                 const r2 = pseudoRand(i * 23.7 + 2);
@@ -833,27 +900,28 @@
                     ctx.fill();
                     ctx.stroke();
                     ctx.restore();
-                } else if (effectType === 'fire') {
-                    const x = outW * (0.1 + 0.8 * r1) + Math.sin(t * Math.PI * 4 + i) * 8 * scaleRef;
-                    const y = outH * (1.02 - 0.75 * t);
-                    const s = (12 + r3 * 16) * scaleRef * (1 - t * 0.6);
+                } else if (effectType === 'fire' || effectType === 'inferno') {
+                    const isInferno = effectType === 'inferno';
+                    const x = outW * (0.06 + 0.88 * r1) + Math.sin(t * Math.PI * 4 + i) * 10 * scaleRef;
+                    const y = outH * (1.04 - (isInferno ? 0.98 : 0.75) * t);
+                    const s = (isInferno ? (18 + r3 * 24) : (12 + r3 * 16)) * scaleRef * (1 - t * 0.5);
                     ctx.save();
                     ctx.translate(x, y);
-                    ctx.globalAlpha = (1 - t) * 0.85;
-                    ctx.fillStyle = t < 0.35 ? '#fef08a' : (t < 0.7 ? '#f97316' : '#ef4444');
+                    ctx.globalAlpha = (1 - t * 0.85) * 0.9;
+                    ctx.fillStyle = t < 0.3 ? '#fef08a' : (t < 0.65 ? '#f97316' : '#dc2626');
                     ctx.beginPath();
                     ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.restore();
-                } else if (effectType === 'ice') {
+                } else if (effectType === 'ice' || effectType === 'freeze') {
                     const x = outW * (0.05 + 0.9 * r1) + Math.sin(t * Math.PI * 2 + r3 * 6) * 16 * scaleRef;
-                    const y = outH * (-0.1 + 1.2 * t);
-                    const s = (6 + r3 * 9) * scaleRef;
+                    const y = effectType === 'freeze' ? outH * (0.08 + 0.84 * r2) : outH * (-0.1 + 1.2 * t);
+                    const s = (effectType === 'freeze' ? (9 + r3 * 13) : (6 + r3 * 9)) * scaleRef;
                     ctx.save();
                     ctx.translate(x, y);
                     ctx.rotate(t * Math.PI * 2 + r1 * 3);
                     ctx.globalAlpha = 0.85;
-                    ctx.strokeStyle = '#bae6fd';
+                    ctx.strokeStyle = effectType === 'freeze' ? '#e0f2fe' : '#bae6fd';
                     ctx.lineWidth = Math.max(1.5, 2.2 * scaleRef);
                     for (let k = 0; k < 3; k++) {
                         ctx.rotate(Math.PI / 3);
@@ -890,6 +958,128 @@
                     ctx.ellipse(0, 0, s, s * 0.55, 0, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.restore();
+                } else if (effectType === 'firework') {
+                    // 煙火綻放（限縮數量避免太亂）
+                    if (i >= Math.max(1, Math.min(6, Math.ceil(intensity * 0.6)))) continue;
+                    const cx = outW * (0.18 + 0.64 * r1);
+                    const cy = outH * (0.15 + 0.45 * r2);
+                    const colors = ['#f43f5e', '#fbbf24', '#38bdf8', '#a855f7', '#4ade80'];
+                    const col = colors[i % colors.length];
+                    const rad = (12 + 38 * t) * scaleRef;
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.globalAlpha = Math.max(0, 1 - t * 1.1);
+                    ctx.strokeStyle = col;
+                    ctx.lineWidth = Math.max(1.5, 2.5 * scaleRef);
+                    ctx.lineCap = 'round';
+                    const rays = 10;
+                    for (let k = 0; k < rays; k++) {
+                        const ang = (Math.PI * 2 * k) / rays + r3;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(ang) * rad * 0.35, Math.sin(ang) * rad * 0.35);
+                        ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                } else if (effectType === 'sparkler') {
+                    // 花火（仙女棒四散火花）
+                    const cx = outW * (0.5 + (r1 - 0.5) * 0.25);
+                    const cy = outH * (0.45 + (r2 - 0.5) * 0.25);
+                    const ang = r3 * Math.PI * 2 + progress * Math.PI;
+                    const dist = (10 + 55 * t) * scaleRef;
+                    const x = cx + Math.cos(ang) * dist;
+                    const y = cy + Math.sin(ang) * dist + t * t * 16 * scaleRef;
+                    ctx.save();
+                    ctx.globalAlpha = 1 - t;
+                    ctx.fillStyle = r1 > 0.5 ? '#fef08a' : '#fdba74';
+                    ctx.beginPath();
+                    ctx.arc(x, y, Math.max(1.5, (2.5 + r2 * 2) * scaleRef), 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else if (effectType === 'christmas') {
+                    const icons = ['🎄', '🎁', '⭐', '❄️', '🔔'];
+                    const x = outW * (0.08 + 0.84 * r1) + Math.sin(t * Math.PI * 2 + i) * 10 * scaleRef;
+                    const y = outH * (-0.08 + 1.18 * t);
+                    ctx.save();
+                    ctx.font = `${Math.round((14 + r3 * 12) * scaleRef)}px sans-serif`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(icons[i % icons.length], x, y);
+                    ctx.restore();
+                } else if (effectType === 'newyear') {
+                    const icons = ['🧧', '💰', '🏮', '✨', '🎊'];
+                    const x = outW * (0.08 + 0.84 * r1) + Math.sin(t * Math.PI * 2 + i) * 10 * scaleRef;
+                    const y = outH * (-0.08 + 1.18 * t);
+                    ctx.save();
+                    ctx.font = `${Math.round((14 + r3 * 12) * scaleRef)}px sans-serif`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(icons[i % icons.length], x, y);
+                    ctx.restore();
+                } else if (effectType === 'glass') {
+                    // 玻璃破碎（三角形銳利碎片飛散）
+                    const cx = outW / 2, cy = outH / 2;
+                    const ang = r1 * Math.PI * 2;
+                    const dist = (8 + 85 * t) * scaleRef;
+                    const x = cx + Math.cos(ang) * dist;
+                    const y = cy + Math.sin(ang) * dist + t * t * 22 * scaleRef;
+                    const s = (7 + r3 * 12) * scaleRef;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(t * Math.PI * 3 + r2 * 6);
+                    ctx.globalAlpha = 0.85 * (1 - t * 0.4);
+                    ctx.fillStyle = r2 > 0.5 ? 'rgba(224,242,254,0.85)' : 'rgba(255,255,255,0.9)';
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = Math.max(1, 1.5 * scaleRef);
+                    ctx.beginPath();
+                    ctx.moveTo(0, -s); ctx.lineTo(s * 0.8, s * 0.7); ctx.lineTo(-s * 0.6, s * 0.4); ctx.closePath();
+                    ctx.fill(); ctx.stroke();
+                    ctx.restore();
+                } else if (effectType === 'question') {
+                    const x = outW * (0.1 + 0.8 * r1) + Math.sin(t * Math.PI * 2 + i) * 8 * scaleRef;
+                    const y = outH * (0.95 - 0.9 * t);
+                    const s = Math.round((16 + r3 * 14) * scaleRef);
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(Math.sin(t * Math.PI * 2 + r2 * 6) * 0.25);
+                    ctx.globalAlpha = Math.sin(t * Math.PI) * 0.95;
+                    ctx.font = `900 ${s}px "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, 4 * scaleRef);
+                    ctx.strokeText('？', 0, 0);
+                    ctx.fillStyle = i % 2 === 0 ? '#ef4444' : '#3b82f6';
+                    ctx.fillText('？', 0, 0);
+                    ctx.restore();
+                } else if (effectType === 'wind') {
+                    // 冷風吹（水平弧形風線 + 少許落葉）
+                    const x = outW * (1.15 - 1.35 * t);
+                    const y = outH * (0.12 + 0.76 * r2);
+                    const len = (28 + r3 * 36) * scaleRef;
+                    ctx.save();
+                    ctx.globalAlpha = Math.sin(t * Math.PI) * 0.75;
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = Math.max(1.5, 2.5 * scaleRef);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.quadraticCurveTo(x - len * 0.5, y - 6 * scaleRef, x - len, y + 3 * scaleRef);
+                    ctx.stroke();
+                    ctx.restore();
+                } else if (effectType === 'bird') {
+                    // 小鳥飛過（V字剪影振翅）
+                    const x = outW * (1.12 - 1.28 * t);
+                    const y = outH * (0.12 + 0.55 * r2) + Math.sin(t * Math.PI * 4 + i) * 8 * scaleRef;
+                    const s = (8 + r3 * 8) * scaleRef;
+                    const flap = Math.sin((progress + r1) * Math.PI * 6) * s * 0.55;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.strokeStyle = '#334155';
+                    ctx.lineWidth = Math.max(1.8, 2.5 * scaleRef);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(-s, -flap);
+                    ctx.quadraticCurveTo(-s * 0.4, -s * 0.35, 0, 0);
+                    ctx.quadraticCurveTo(s * 0.4, -s * 0.35, s, -flap);
+                    ctx.stroke();
+                    ctx.restore();
                 }
             }
             ctx.restore();
@@ -916,6 +1106,7 @@
                 outputSize: el.selectOutputSize.value,
                 effectType: el.selectEffectType.value,
                 effectIntensity: el.rangeEffectIntensity.value,
+                effectSize: el.rangeEffectSize ? el.rangeEffectSize.value : '100',
                 frameOverrides: overridesCopy,
                 text: el.inputText.value,
                 textPos: el.selectTextPos.value,
@@ -926,6 +1117,8 @@
                 strokeWidth: el.rangeStrokeWidth.value,
                 fontColor: el.fontColor.value,
                 strokeColor: el.strokeColor.value,
+                textEffectColor: el.textEffectColor ? el.textEffectColor.value : '#f59e0b',
+                textEffectGlow: el.chkTextEffectGlow ? el.chkTextEffectGlow.checked : false,
                 textBg: el.chkTextBg.checked,
                 fps: el.rangeFps.value,
                 loops: el.selectLoops.value
@@ -974,6 +1167,10 @@
                 el.selectEffectType.value = snap.effectType || 'none';
                 el.rangeEffectIntensity.value = snap.effectIntensity || 5;
                 el.valEffectIntensity.textContent = el.rangeEffectIntensity.value;
+                if (el.rangeEffectSize) {
+                    el.rangeEffectSize.value = snap.effectSize || 100;
+                    el.valEffectSize.textContent = `${el.rangeEffectSize.value}%`;
+                }
                 state.frameOverrides = {};
                 Object.keys(snap.frameOverrides || {}).forEach(k => {
                     const ov = snap.frameOverrides[k];
@@ -988,6 +1185,8 @@
                 el.rangeStrokeWidth.value = snap.strokeWidth; el.valStrokeWidth.textContent = `${snap.strokeWidth}px`;
                 el.fontColor.value = snap.fontColor;
                 el.strokeColor.value = snap.strokeColor;
+                if (el.textEffectColor && snap.textEffectColor) el.textEffectColor.value = snap.textEffectColor;
+                if (el.chkTextEffectGlow) el.chkTextEffectGlow.checked = !!snap.textEffectGlow;
                 el.chkTextBg.checked = snap.textBg;
                 el.rangeFps.value = snap.fps;
                 el.selectLoops.value = snap.loops;
@@ -1028,6 +1227,7 @@
             el.selectOutputSize.value = '320x270';
             el.selectEffectType.value = 'none';
             el.rangeEffectIntensity.value = 5; el.valEffectIntensity.textContent = '5';
+            if (el.rangeEffectSize) { el.rangeEffectSize.value = 100; el.valEffectSize.textContent = '100%'; }
             Object.keys(state.frameOverrides).forEach(k => { state.frameOverrides[k] = { enabled: true, offsetX: 0, offsetY: 0 }; });
             el.inputText.value = '今天也辛苦囉！';
             el.selectTextPos.value = 'bottom';
@@ -1038,6 +1238,8 @@
             el.rangeStrokeWidth.value = 6; el.valStrokeWidth.textContent = '6px';
             el.fontColor.value = '#1e293b';
             el.strokeColor.value = '#ffffff';
+            if (el.textEffectColor) el.textEffectColor.value = '#f59e0b';
+            if (el.chkTextEffectGlow) el.chkTextEffectGlow.checked = false;
             el.chkTextBg.checked = false;
             el.rangeFps.value = 6;
             el.selectLoops.value = '4';
@@ -1214,7 +1416,10 @@
             if (el.specSizeText) el.specSizeText.textContent = `${outW}×${outH}`;
 
             const textPos = el.selectTextPos.value;
-            const th = Math.round(outH * (parseInt(el.rangeTextRatio.value) / 100));
+            const isVertical = textPos === 'right-vertical' || textPos === 'left-vertical';
+            const ratio = parseInt(el.rangeTextRatio.value) / 100;
+            const th = Math.round(outH * ratio);
+            const tw = Math.round(outW * ratio);
 
             let charRect = { x: 0, y: 0, w: outW, h: outH };
             let textRect = { x: 0, y: outH - th, w: outW, h: th };
@@ -1224,6 +1429,12 @@
             } else if (textPos === 'top') {
                 charRect = { x: 0, y: th, w: outW, h: outH - th };
                 textRect = { x: 0, y: 0, w: outW, h: th };
+            } else if (textPos === 'right-vertical') {
+                charRect = { x: 0, y: 0, w: outW - tw, h: outH };
+                textRect = { x: outW - tw, y: 0, w: tw, h: outH };
+            } else if (textPos === 'left-vertical') {
+                charRect = { x: tw, y: 0, w: outW - tw, h: outH };
+                textRect = { x: 0, y: 0, w: tw, h: outH };
             }
 
             const alignMode = el.selectAlignMode.value;
@@ -1234,11 +1445,13 @@
             const textAnim = el.selectTextAnim.value;
             const effectType = el.selectEffectType.value;
             const effectIntensity = parseInt(el.rangeEffectIntensity.value) || 5;
+            const effectSize = el.rangeEffectSize ? (parseInt(el.rangeEffectSize.value) || 100) : 100;
 
             state.frames = rawCells.map((cell, i) => {
-                const ov = state.frameOverrides[cell.idx];
+                const ov = state.frameOverrides[cell.idx] || { enabled: true, offsetX: 0, offsetY: 0 };
                 const finalCanvas = document.createElement('canvas');
-                finalCanvas.width = outW; finalCanvas.height = outH;
+                finalCanvas.width = outW;
+                finalCanvas.height = outH;
                 const ctx = finalCanvas.getContext('2d');
 
                 const srcX = alignMode === 'none' ? 0 : cell.bbox.x;
@@ -1261,11 +1474,11 @@
 
                 ctx.drawImage(cell.canvas, srcX, srcY, srcW, srcH, drawX + (ov.offsetX || 0), drawY + (ov.offsetY || 0), drawW, drawH);
 
-                // 繪製動態特效層
-                drawParticleEffects(ctx, outW, outH, i, rawCells.length, effectType, effectIntensity);
+                // 繪製動態特效層（獨立數量與大小）
+                drawParticleEffects(ctx, outW, outH, i, rawCells.length, effectType, effectIntensity, effectSize);
 
                 const showCount = isFixed ? chars.length : Math.ceil(((i + 1) / rawCells.length) * chars.length);
-                const frameText = chars.slice(0, showCount).join('');
+                const visibleChars = chars.slice(0, showCount);
 
                 if (el.chkTextBg.checked && chars.length > 0) {
                     ctx.save();
@@ -1274,34 +1487,71 @@
                     ctx.fill(); ctx.stroke(); ctx.restore();
                 }
 
-                if (frameText.length > 0) {
+                if (visibleChars.length > 0) {
                     const fs = parseInt(el.rangeFontSize.value);
                     const sw = parseInt(el.rangeStrokeWidth.value);
+                    const glowColor = el.textEffectColor ? el.textEffectColor.value : '#f59e0b';
+                    const useGlow = el.chkTextEffectGlow && el.chkTextEffectGlow.checked;
                     const progress = rawCells.length > 1 ? i / (rawCells.length - 1) : 1;
                     const wave = Math.sin((i / Math.max(1, rawCells.length)) * Math.PI * 2);
 
                     let tScale = 1, tOffsetY = 0, tRotate = 0;
-                    if (textAnim === 'pulse') {
-                        tScale = 1 + 0.2 * wave;
-                    } else if (textAnim === 'zoom-in') {
-                        tScale = 0.65 + 0.4 * progress;
-                    } else if (textAnim === 'bounce') {
-                        tOffsetY = -Math.abs(wave) * (th * 0.22);
-                        tRotate = wave * 0.08;
-                    } else if (textAnim === 'float') {
-                        tOffsetY = wave * (th * 0.14);
-                    }
+                    if (textAnim === 'pulse') tScale = 1 + 0.2 * wave;
+                    else if (textAnim === 'zoom-in') tScale = 0.65 + 0.4 * progress;
+                    else if (textAnim === 'bounce') { tOffsetY = -Math.abs(wave) * (Math.min(textRect.w, textRect.h) * 0.22); tRotate = wave * 0.08; }
+                    else if (textAnim === 'float') tOffsetY = wave * (Math.min(textRect.w, textRect.h) * 0.14);
 
                     ctx.save();
-                    const tx = textRect.x + textRect.w / 2;
-                    const ty = textRect.y + textRect.h / 2 + tOffsetY;
-                    ctx.translate(tx, ty);
-                    if (tRotate !== 0) ctx.rotate(tRotate);
-                    if (tScale !== 1) ctx.scale(tScale, tScale);
                     ctx.font = `900 ${fs}px "Noto Sans TC", sans-serif`;
                     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-                    if (sw > 0) { ctx.strokeStyle = el.strokeColor.value; ctx.lineWidth = sw; ctx.strokeText(frameText, 0, 0); }
-                    ctx.fillStyle = el.fontColor.value; ctx.fillText(frameText, 0, 0);
+                    if (useGlow) { ctx.shadowColor = glowColor; ctx.shadowBlur = Math.max(6, fs * 0.35); }
+
+                    const totalChars = Math.max(1, visibleChars.length);
+                    const activeWaveIdx = i % totalChars;
+
+                    if (isVertical) {
+                        const stepY = Math.min(fs * 1.12, (textRect.h - 16) / totalChars);
+                        const startY = textRect.y + (textRect.h - stepY * (totalChars - 1)) / 2 + tOffsetY;
+                        const cx = textRect.x + textRect.w / 2;
+                        visibleChars.forEach((ch, ci) => {
+                            let cScale = tScale;
+                            if (textAnim === 'wave-zoom') cScale = ci === activeWaveIdx ? 1.48 : 1;
+                            ctx.save();
+                            ctx.translate(cx, startY + ci * stepY);
+                            if (tRotate !== 0) ctx.rotate(tRotate);
+                            if (cScale !== 1) ctx.scale(cScale, cScale);
+                            if (sw > 0) { ctx.strokeStyle = el.strokeColor.value; ctx.lineWidth = sw; ctx.strokeText(ch, 0, 0); }
+                            ctx.fillStyle = (textAnim === 'wave-zoom' && ci === activeWaveIdx) ? glowColor : el.fontColor.value;
+                            ctx.fillText(ch, 0, 0);
+                            ctx.restore();
+                        });
+                    } else if (textAnim === 'wave-zoom') {
+                        const charWidths = visibleChars.map(ch => Math.max(fs * 0.55, ctx.measureText(ch).width));
+                        const totalW = charWidths.reduce((a, b) => a + b, 0);
+                        let curX = textRect.x + (textRect.w - totalW) / 2;
+                        const cy = textRect.y + textRect.h / 2 + tOffsetY;
+                        visibleChars.forEach((ch, ci) => {
+                            const cw = charWidths[ci];
+                            const cScale = ci === activeWaveIdx ? 1.48 : 1;
+                            ctx.save();
+                            ctx.translate(curX + cw / 2, cy);
+                            ctx.scale(cScale, cScale);
+                            if (sw > 0) { ctx.strokeStyle = el.strokeColor.value; ctx.lineWidth = sw; ctx.strokeText(ch, 0, 0); }
+                            ctx.fillStyle = ci === activeWaveIdx ? glowColor : el.fontColor.value;
+                            ctx.fillText(ch, 0, 0);
+                            ctx.restore();
+                            curX += cw;
+                        });
+                    } else {
+                        const frameText = visibleChars.join('');
+                        const tx = textRect.x + textRect.w / 2;
+                        const ty = textRect.y + textRect.h / 2 + tOffsetY;
+                        ctx.translate(tx, ty);
+                        if (tRotate !== 0) ctx.rotate(tRotate);
+                        if (tScale !== 1) ctx.scale(tScale, tScale);
+                        if (sw > 0) { ctx.strokeStyle = el.strokeColor.value; ctx.lineWidth = sw; ctx.strokeText(frameText, 0, 0); }
+                        ctx.fillStyle = el.fontColor.value; ctx.fillText(frameText, 0, 0);
+                    }
                     ctx.restore();
                 }
 
@@ -1398,7 +1648,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const sel = i === state.selectedFrameIdx;
-                btn.className = `shrink-0 w-14 rounded-lg border-2 p-1 flex flex-col items-center gap-0.5 ${sel ? 'border-line bg-line-light' : 'border-slate-200 bg-white'}`;
+                btn.className = `w-full rounded-lg border-2 p-1 flex flex-col items-center gap-0.5 ${sel ? 'border-line bg-line-light' : 'border-slate-200 bg-white'}`;
                 const cv = document.createElement('canvas');
                 cv.width = f.canvas.width; cv.height = f.canvas.height;
                 cv.className = 'w-10 h-9 object-contain bg-mode-checker rounded-sm';
@@ -1689,16 +1939,18 @@
             [
                 el.chkRemoveBg, el.bgColorPicker, el.rangeTolerance, el.rangeFeather, el.chkDenoise,
                 el.selectGridPreset, el.rangeMargin, el.rangeInset, el.selectAlignMode, el.chkUniformScale,
-                el.selectOutputSize, el.selectEffectType, el.rangeEffectIntensity,
+                el.selectOutputSize, el.selectEffectType, el.rangeEffectIntensity, el.rangeEffectSize,
                 el.inputText, el.selectTextPos, el.selectTextMode, el.selectTextAnim, el.rangeTextRatio,
-                el.rangeFontSize, el.rangeStrokeWidth, el.fontColor, el.strokeColor, el.chkTextBg
+                el.rangeFontSize, el.rangeStrokeWidth, el.fontColor, el.strokeColor, el.textEffectColor, el.chkTextEffectGlow, el.chkTextBg
             ].forEach(inp => {
+                if (!inp) return;
                 inp.addEventListener('input', () => {
                     el.valTolerance.textContent = el.rangeTolerance.value;
                     el.valFeather.textContent = el.rangeFeather.value;
                     el.valMargin.textContent = `${el.rangeMargin.value}%`;
                     el.valInset.textContent = `${el.rangeInset.value}%`;
                     el.valEffectIntensity.textContent = el.rangeEffectIntensity.value;
+                    if (el.valEffectSize && el.rangeEffectSize) el.valEffectSize.textContent = `${el.rangeEffectSize.value}%`;
                     el.valTextRatio.textContent = `${el.rangeTextRatio.value}%`;
                     el.valFontSize.textContent = `${el.rangeFontSize.value}px`;
                     el.valStrokeWidth.textContent = `${el.rangeStrokeWidth.value}px`;
