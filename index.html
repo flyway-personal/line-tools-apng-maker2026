@@ -316,6 +316,7 @@
                                 <option value="glow-stars">⭐ 發光小星星（黃橘暈光）</option>
                                 <option value="glow-hearts">💗 粉紅柔光愛心</option>
                                 <option value="jelly-hearts">💖 3D 果凍雙愛心</option>
+                                <option value="blue-pink-butterflies">🦋 藍粉色蝴蝶飛舞</option>
                                 <option value="snow-breeze">❄️ 雪片吹雪光影</option>
                                 <option value="crow-pass">🐦‍⬛ 烏鴉飛過（……）</option>
                                 <option value="fire">🔥 火星上升</option>
@@ -327,12 +328,13 @@
                             </optgroup>
                             <optgroup label="動畫在固定位置（原地閃爍 / 光束 / 邊框）">
                                 <option value="spotlight">💡 舞台聚光燈光束</option>
+                                <option value="gold-burst">✨ 金黃色散射光影</option>
+                                <option value="blue-burst">💠 藍色光電爆炸散射</option>
+                                <option value="lens-flare">💫 光暈光圈高光</option>
+                                <option value="purple-dream">🔮 紫色夢幻光絲</option>
                                 <option value="flame-wall">🔥 熊熊火焰（底部烈焰）</option>
                                 <option value="inferno">🌋 大火燃燒（紅橘邊框）</option>
                                 <option value="glass-crack">🕸️ 碎裂紋路（角落裂痕）</option>
-                                <option value="purple-firework">💜 藍紫色煙花（周圍綻放）</option>
-                                <option value="cute-heart-fw">🎆 可愛愛心煙花（周圍綻放）</option>
-                                <option value="willow-fireworks">✨ 彩色垂柳煙花（周圍綻放）</option>
                                 <option value="golden-fireworks">🌟 香檳金滿天煙花（周圍綻放）</option>
                             </optgroup>
                         </select>
@@ -1396,70 +1398,137 @@
                 ctx.restore(); return;
             }
 
-            // 11. 藍紫色煙花（右上周圍）
-            if (effectType === 'purple-firework') {
-                const cx = outW * 0.8, cy = outH * 0.24;
-                const rays = 14 + intensity * 2;
-                const radius = outH * 0.22 * (0.7 + 0.35 * ((progress * 1.4) % 1)) * Math.min(1.4, sizeMul);
-                for (let i = 0; i < rays; i++) {
-                    const ang = (i / rays) * Math.PI * 2;
-                    const len = radius * (0.7 + 0.3 * pseudoRand(i * 7.3));
-                    const tx = cx + Math.cos(ang) * len, ty = cy + Math.sin(ang) * len;
-                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(139, 92, 246, 0.85)' : 'rgba(232, 121, 249, 0.85)';
-                    ctx.lineWidth = Math.max(1.5, 2.5 * scaleRef);
-                    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.5, 2.6 * scaleRef), 0, Math.PI * 2); ctx.fill();
+            // 11. 藍粉色蝴蝶飛舞（四周拍翅飄飛）
+            if (effectType === 'blue-pink-butterflies') {
+                const num = Math.max(2, Math.min(6, Math.round(intensity * 0.7)));
+                for (let i = 0; i < num; i++) {
+                    const r1 = pseudoRand(i * 19.1 + 1), r2 = pseudoRand(i * 23.7 + 4), r3 = pseudoRand(i * 31.3 + 7);
+                    const sideX = i % 2 === 0 ? (0.08 + 0.18 * r1) : (0.74 + 0.18 * r1);
+                    const x = outW * sideX + Math.sin((progress + r3) * Math.PI * 2) * 16 * scaleRef;
+                    const y = outH * (0.14 + 0.72 * ((r2 + progress * 0.4) % 1)) + Math.cos((progress + r1) * Math.PI * 2) * 10 * scaleRef;
+                    const flap = 0.45 + 0.55 * Math.abs(Math.sin(progress * Math.PI * 6 + i));
+                    const s = (12 + r3 * 8) * scaleRef;
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate((i % 2 === 0 ? 0.35 : -0.35) + Math.sin(progress * Math.PI * 2 + i) * 0.15);
+                    const drawWing = (dir) => {
+                        ctx.save();
+                        ctx.scale(dir * flap, 1);
+                        const g = ctx.createLinearGradient(0, 0, s, -s);
+                        g.addColorStop(0, '#7dd3fc');
+                        g.addColorStop(0.55, '#fda4af');
+                        g.addColorStop(1, '#ea580c');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.bezierCurveTo(s * 0.4, -s * 1.1, s * 1.2, -s * 0.8, s * 0.9, 0);
+                        ctx.bezierCurveTo(s * 0.7, s * 0.7, s * 0.2, s * 0.6, 0, s * 0.15);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    };
+                    drawWing(1);
+                    drawWing(-1);
+                    ctx.fillStyle = '#3f2e21';
+                    ctx.beginPath(); ctx.ellipse(0, 0, Math.max(1.2, 1.8 * scaleRef), s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
                 }
                 ctx.restore(); return;
             }
 
-            // 12. 可愛愛心煙花（左上周圍）
-            if (effectType === 'cute-heart-fw') {
-                const cx = outW * 0.22, cy = outH * 0.26;
-                const rays = 12 + intensity;
-                const cols = ['#f472b6', '#fde047', '#7dd3fc'];
-                const baseR = outH * 0.16 * (0.75 + 0.25 * Math.sin(progress * Math.PI * 2)) * Math.min(1.4, sizeMul);
+            // 12. 金黃色散射光影（右上周圍放射）
+            if (effectType === 'gold-burst') {
+                const cx = outW * 0.8, cy = outH * 0.26;
+                const rays = 20 + intensity * 2;
+                const maxR = outH * 0.28 * (0.75 + 0.28 * Math.sin(progress * Math.PI * 2)) * Math.min(1.4, sizeMul);
+                const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+                bg.addColorStop(0, 'rgba(254, 240, 138, 0.65)');
+                bg.addColorStop(0.5, 'rgba(245, 158, 11, 0.25)');
+                bg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, maxR, 0, Math.PI * 2); ctx.fill();
                 for (let i = 0; i < rays; i++) {
-                    const ang = (i / rays) * Math.PI * 2 + 0.1;
-                    const rLen = baseR * (0.7 + 0.45 * pseudoRand(i * 5.7));
-                    ctx.strokeStyle = cols[i % cols.length];
-                    ctx.lineWidth = Math.max(3, 5 * scaleRef);
+                    const ang = (i / rays) * Math.PI * 2 + progress * 0.35;
+                    const len = maxR * (0.55 + 0.45 * pseudoRand(i * 9.3));
+                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.92)' : 'rgba(245, 158, 11, 0.85)';
+                    ctx.lineWidth = Math.max(1.4, (1.8 + pseudoRand(i) * 1.4) * scaleRef);
                     ctx.lineCap = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(cx + Math.cos(ang) * rLen * 0.35, cy + Math.sin(ang) * rLen * 0.35);
-                    ctx.lineTo(cx + Math.cos(ang) * rLen, cy + Math.sin(ang) * rLen);
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(cx, cy);
+                    ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len); ctx.stroke();
                 }
-                ctx.fillStyle = '#f472b6';
-                ctx.font = `${Math.max(14, Math.round(24 * scaleRef))}px sans-serif`;
-                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText('💗', cx, cy);
                 ctx.restore(); return;
             }
 
-            // 13. 彩色垂柳煙花（四角）
-            if (effectType === 'willow-fireworks') {
-                const clusters = [
-                    { x: 0.16, y: 0.22, col: '#67e8f9' }, { x: 0.84, y: 0.22, col: '#fde047' },
-                    { x: 0.18, y: 0.76, col: '#60a5fa' }, { x: 0.82, y: 0.76, col: '#86efac' }
+            // 13. 藍色光電爆炸散射（左上周圍放射）
+            if (effectType === 'blue-burst') {
+                const cx = outW * 0.22, cy = outH * 0.26;
+                const rays = 20 + intensity * 2;
+                const maxR = outH * 0.26 * (0.75 + 0.28 * Math.sin(progress * Math.PI * 2 + 1)) * Math.min(1.4, sizeMul);
+                const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+                bg.addColorStop(0, 'rgba(186, 230, 253, 0.7)');
+                bg.addColorStop(0.5, 'rgba(14, 165, 233, 0.28)');
+                bg.addColorStop(1, 'rgba(14, 165, 233, 0)');
+                ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, maxR, 0, Math.PI * 2); ctx.fill();
+                for (let i = 0; i < rays; i++) {
+                    const ang = (i / rays) * Math.PI * 2 - progress * 0.35;
+                    const len = maxR * (0.55 + 0.45 * pseudoRand(i * 6.7));
+                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.95)' : 'rgba(224, 242, 254, 0.9)';
+                    ctx.lineWidth = Math.max(1.2, (1.6 + pseudoRand(i) * 1.2) * scaleRef);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(cx, cy);
+                    ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len); ctx.stroke();
+                }
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 10;
+                ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, 5 * scaleRef), 0, Math.PI * 2); ctx.fill();
+                ctx.restore(); return;
+            }
+
+            // 14. 光暈光圈高光（四角鏡頭光斑）
+            if (effectType === 'lens-flare') {
+                const flares = [
+                    { x: outW * 0.16, y: outH * 0.22, r: 34 * scaleRef, col: 'rgba(56,189,248,0.55)' },
+                    { x: outW * 0.84, y: outH * 0.24, r: 30 * scaleRef, col: 'rgba(250,204,21,0.55)' },
+                    { x: outW * 0.82, y: outH * 0.78, r: 26 * scaleRef, col: 'rgba(96,165,250,0.45)' }
                 ];
-                clusters.forEach((cl, ci) => {
-                    const cx = outW * cl.x, cy = outH * cl.y;
-                    const rad = outH * 0.15 * Math.min(1.3, sizeMul);
-                    ctx.strokeStyle = cl.col; ctx.lineWidth = Math.max(1.2, 2 * scaleRef);
-                    for (let r = 0; r < 10; r++) {
-                        const ang = (r / 10) * Math.PI * 2;
-                        const ex = cx + Math.cos(ang) * rad;
-                        const ey = cy + Math.sin(ang) * rad + rad * 0.35 * ((progress + ci * 0.25) % 1);
-                        ctx.beginPath(); ctx.moveTo(cx, cy);
-                        ctx.quadraticCurveTo((cx + ex) / 2, cy - rad * 0.2, ex, ey); ctx.stroke();
-                    }
+                flares.forEach((fl, fi) => {
+                    const pulse = 0.7 + 0.3 * Math.sin((progress * 2 + fi * 0.33) * Math.PI * 2);
+                    const r = fl.r * pulse;
+                    const g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, r);
+                    g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, fl.col); g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = fl.col; ctx.lineWidth = Math.max(1, 1.8 * scaleRef);
+                    ctx.beginPath(); ctx.arc(fl.x, fl.y, r * 0.78, 0, Math.PI * 2); ctx.stroke();
                 });
                 ctx.restore(); return;
             }
 
-            // 14. 香檳金滿天煙花（四角周圍）
+            // 15. 紫色夢幻光絲（兩側弧形光暈）
+            if (effectType === 'purple-dream') {
+                const lines = 4 + Math.floor(intensity / 2);
+                ctx.save();
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = Math.max(8, 12 * scaleRef);
+                for (let i = 0; i < lines; i++) {
+                    const isLeft = i % 2 === 0;
+                    const phase = Math.sin((progress + i * 0.22) * Math.PI * 2) * 14 * scaleRef;
+                    ctx.strokeStyle = `rgba(168, 85, 247, ${0.35 + 0.3 * pseudoRand(i * 5)})`;
+                    ctx.lineWidth = Math.max(2, (3 + pseudoRand(i) * 4) * scaleRef);
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    if (isLeft) {
+                        ctx.moveTo(outW * 0.04, outH * 0.15 + i * 10);
+                        ctx.bezierCurveTo(outW * 0.28 + phase, outH * 0.3, outW * 0.22 - phase, outH * 0.7, outW * 0.06, outH * 0.88);
+                    } else {
+                        ctx.moveTo(outW * 0.96, outH * 0.15 + i * 10);
+                        ctx.bezierCurveTo(outW * 0.72 - phase, outH * 0.3, outW * 0.78 + phase, outH * 0.7, outW * 0.94, outH * 0.88);
+                    }
+                    ctx.stroke();
+                }
+                ctx.restore();
+                ctx.restore(); return;
+            }
+
+            // 16. 香檳金滿天煙花（四角周圍）
             if (effectType === 'golden-fireworks') {
                 const fCount = Math.max(3, Math.min(6, Math.round(intensity * 0.7)));
                 for (let f = 0; f < fCount; f++) {
